@@ -72,6 +72,37 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
 </style>
 
 <script>
+  // Pause the hero video while it is off screen: decoding a 1080p video nobody
+  // sees competes with the animations further down the page, especially on phones.
+  let videoObserver: IntersectionObserver | undefined;
+  // The bottom 20% of the hero is the overlay fading into the page background
+  // (.shaded::after), so below this ratio the video is effectively not visible.
+  const VISIBLE_RATIO = 0.2;
+
+  document.addEventListener('astro:page-load', () => {
+    videoObserver?.disconnect();
+    const video = document.querySelector<HTMLVideoElement>('.hero-video');
+    // Observe the wrapper, not the video: the parallax pushes the video down,
+    // which would keep it "visible" long after the hero has scrolled away.
+    const wrapper = video?.closest<HTMLElement>('.hero-video-wrapper');
+    if (!video || !wrapper) return;
+
+    videoObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= VISIBLE_RATIO) {
+          // play() can be refused (e.g. iOS Low Power Mode): the poster stays.
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { threshold: [0, VISIBLE_RATIO] }
+    );
+    videoObserver.observe(wrapper);
+  });
+
+  document.addEventListener('astro:before-swap', () => videoObserver?.disconnect());
+
   // Fallback for browsers without scroll-driven animations (e.g. Firefox).
   const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
