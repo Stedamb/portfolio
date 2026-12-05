@@ -30,7 +30,14 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
 </div>
 
 <script>
+  // Each page renders its own navbar, so the scroll listener is tied to one
+  // page and removed before the next swap instead of piling up.
+  let scrollListener: AbortController | undefined;
+  document.addEventListener('astro:before-swap', () => scrollListener?.abort());
+
   document.addEventListener('astro:page-load', () => {
+    scrollListener?.abort();
+    scrollListener = new AbortController();
     const navbar = document.getElementById('navbar');
     let lastScroll = 0;
 
@@ -82,6 +89,9 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
       lastScroll = currentScroll;
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+      signal: scrollListener.signal,
+    });
   });
 </script>
