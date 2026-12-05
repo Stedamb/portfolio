@@ -17,8 +17,11 @@ export interface Tech {
   border: string;
   /** Accent used inside the expanded dialog (full class strings for Tailwind). */
   accent: {
+    /** Subtle accent border for the dialog. */
     border: string;
     text: string;
+    /** Dimmed accent for the dialog's eyebrow label. */
+    eyebrow: string;
     glow: string;
   };
 }
@@ -45,8 +48,9 @@ export const technologies: Tech[] = [
     gradient: 'bg-linear-to-br from-red-600/15 to-rose-500/10',
     border: 'hover:border-red-600',
     accent: {
-      border: 'border-red-600/60',
+      border: 'border-red-600/40',
       text: 'text-red-400',
+      eyebrow: 'text-red-400/60',
       glow: 'bg-red-600/25',
     },
   },
@@ -70,8 +74,9 @@ export const technologies: Tech[] = [
     gradient: 'bg-linear-to-br from-zinc-500/10 to-slate-500/10',
     border: 'hover:border-slate-300',
     accent: {
-      border: 'border-slate-300/50',
+      border: 'border-slate-300/40',
       text: 'text-slate-200',
+      eyebrow: 'text-slate-200/60',
       glow: 'bg-slate-300/15',
     },
   },
@@ -97,8 +102,9 @@ export const technologies: Tech[] = [
     gradient: 'bg-linear-to-br from-blue-500/10 to-cyan-500/10',
     border: 'hover:border-cyan-600',
     accent: {
-      border: 'border-cyan-600/60',
+      border: 'border-cyan-600/40',
       text: 'text-cyan-400',
+      eyebrow: 'text-cyan-400/60',
       glow: 'bg-cyan-500/20',
     },
   },
