@@ -7,8 +7,10 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Mail } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useToast } from '@/hooks/use-toast';
+import { Toaster } from '@/components/ui/toaster';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 
@@ -31,6 +33,10 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [privacyConsent, setPrivacyConsent] = useState(false);
   const { toast } = useToast();
+  // The Toaster lives in this island so React only loads with the form.
+  // Portaled to <body> after mount so its fixed viewport isn't trapped by the card.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -177,6 +183,7 @@ export default function ContactForm() {
           {isSubmitting ? 'Sending...' : 'Send Message'}
         </button>
       </form>
+      {mounted && createPortal(<Toaster />, document.body)}
     </Form>
   );
 }

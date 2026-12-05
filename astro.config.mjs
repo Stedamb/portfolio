@@ -15,6 +15,11 @@ export default defineConfig({
 
   integrations: [react(), sitemap()],
 
+  // One small stylesheet: inline it so first paint doesn't wait on a CSS request.
+  build: {
+    inlineStylesheets: 'always',
+  },
+
   vite: {
     plugins: [tailwindcss()],
   },

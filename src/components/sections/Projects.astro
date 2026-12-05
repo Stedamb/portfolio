@@ -26,6 +26,9 @@ import { Image } from 'astro:assets';
               title={project.title}
               width={800}
               height={533}
+              widths={[480, 800, 1200]}
+              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+              quality={75}
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />

@@ -51,22 +51,6 @@ button {
   color: var(--background);
 }
 
-/* Add a subtle gradient to sections */
 section {
   position: relative;
-  background-image: radial-gradient(circle at center, var(--background) 0%, var(--muted) 100%);
-  background-size: 200% 200%;
-  animation: gradientMove 15s ease infinite;
-}
-
-@keyframes gradientMove {
-  0% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 100% 100%;
-  }
-  100% {
-    background-position: 0% 0%;
-  }
 }

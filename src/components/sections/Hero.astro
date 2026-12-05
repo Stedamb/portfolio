@@ -7,15 +7,21 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
 
 <div class="lazyload shaded relative h-svh">
   <div class="hero-video-wrapper absolute inset-0 overflow-hidden">
+    <!-- Phones get a 480p encode (~1 MB); larger screens a 720p one (~1.7 MB). The
+         video sits under a dark overlay, so higher resolutions add weight, not detail. -->
     <video
       autoplay
       loop
       muted
+      playsinline
+      preload="auto"
       poster="/assets/video_poster.avif"
       class="hero-video h-full w-full object-cover"
     >
-      <source src="/assets/waves.webm" type="video/webm" />
-      <source src="/assets/waves.mp4" type="video/mp4" />
+      <source src="/assets/waves-480.webm" type="video/webm" media="(max-width: 767px)" />
+      <source src="/assets/waves-480.mp4" type="video/mp4" media="(max-width: 767px)" />
+      <source src="/assets/waves-720.webm" type="video/webm" />
+      <source src="/assets/waves-720.mp4" type="video/mp4" />
     </video>
     <div class="darken absolute inset-0 bg-black/20"></div>
   </div>

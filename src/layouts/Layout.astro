@@ -4,7 +4,6 @@ import Footer from '@/components/layout/Footer.astro';
 import GTM from '@/components/seo/GTM.astro';
 import CookieConsent from '@/components/seo/CookieConsent.astro';
 import { ClientRouter } from 'astro:transitions';
-import { Toaster } from '@/components/ui/toaster';
 import { site, socialLinks } from '@/data/site';
 import 'lenis/dist/lenis.css';
 import '@/styles/globals.css';
@@ -129,6 +128,16 @@ const webPageSchema = {
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content={site.themeColor} />
 
+    <!-- Fonts used above the fold (hero name and body text): fetch them with the HTML. -->
+    <link
+      rel="preload"
+      href="/fonts/RobotoSerif-Italic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/Geist-Regular.woff2" as="font" type="font/woff2" crossorigin />
+
     <ClientRouter />
   </head>
   <body>
@@ -139,7 +148,6 @@ const webPageSchema = {
       <slot />
     </main>
     <Footer />
-    <Toaster client:idle />
 
     <script>
       import Lenis from 'lenis';
