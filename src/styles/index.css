@@ -28,7 +28,6 @@ body {
 
   background-color: var(--background);
   color: var(--text);
-  transition: all 0.3s ease;
 }
 
 .hide {
@@ -39,10 +38,13 @@ body {
     visibility 0s linear 0.3s;
 }
 
-/* Add smooth transitions to all interactive elements */
+/* Smooth state changes on interactive elements. Only paint-cheap properties:
+   `all` would also animate layout properties that change for other reasons. */
 a,
 button {
-  transition: all 0.2s ease;
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
 }
 
 /* Enhance text selection */

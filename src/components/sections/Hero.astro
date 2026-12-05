@@ -52,22 +52,48 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
   </div>
 </div>
 
+<style>
+  /* Parallax on the compositor: the video moves with scroll, without JS running
+     on every frame. Browsers without scroll-driven animations use the script below. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-video {
+        animation: hero-parallax linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 100svh;
+      }
+    }
+  }
+  @keyframes hero-parallax {
+    to {
+      transform: translateY(30svh);
+    }
+  }
+</style>
+
 <script>
-  const video = document.querySelector<HTMLVideoElement>('.hero-video');
-  let ticking = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
+  // Fallback for browsers without scroll-driven animations (e.g. Firefox).
+  const supportsScrollTimeline = CSS.supports('animation-timeline: scroll()');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!supportsScrollTimeline && !reducedMotion) {
+    let ticking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (ticking) return;
+        ticking = true;
         window.requestAnimationFrame(() => {
-          if (video) {
+          // Looked up each time: the ClientRouter can swap the hero out and back in.
+          const video = document.querySelector<HTMLVideoElement>('.hero-video');
+          // Past the hero the video is off screen: stop writing to it.
+          if (video && window.scrollY <= window.innerHeight) {
             video.style.transform = `translateY(${window.scrollY * 0.3}px)`;
           }
           ticking = false;
         });
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
+      },
+      { passive: true }
+    );
+  }
 </script>

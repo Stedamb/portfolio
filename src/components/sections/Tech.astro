@@ -77,7 +77,7 @@ import { technologies } from '@/data/tech';
       <div
         data-tech-shell
         aria-hidden="true"
-        class={`pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border shadow-2xl ${tech.accent.border} bg-background/90 backdrop-blur-xl`}
+        class={`pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border shadow-2xl ${tech.accent.border} bg-background/95 md:bg-background/90 md:backdrop-blur-xl`}
       >
         <div class={`absolute inset-0 ${tech.gradient}`}></div>
         <div
@@ -183,6 +183,14 @@ import { technologies } from '@/data/tech';
     background: rgb(0 0 0 / 0.6);
     backdrop-filter: blur(6px);
   }
+  /* Phones: a full-screen backdrop blur is recomputed on every frame of the
+     fade (and of the video behind it). A darker scrim reads the same. */
+  @media (max-width: 767px), (pointer: coarse) {
+    .tech-dialog::backdrop {
+      background: rgb(0 0 0 / 0.72);
+      backdrop-filter: none;
+    }
+  }
   [data-tech-shell] {
     transform-origin: top left;
   }
@@ -229,6 +237,12 @@ import { technologies } from '@/data/tech';
   }
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // Phones and touch devices: animate only transform and opacity (compositor
+  // only). No per-frame radius correction (repaints the shell) and no blur.
+  const lite = window.matchMedia('(max-width: 767px), (pointer: coarse)');
+
+  /** A blur keyframe value, or nothing in lite mode. */
+  const blur = (px: number): Keyframe => (lite.matches ? {} : { filter: `blur(${px}px)` });
 
   /**
    * Keyframes that morph the shell from the card's box to its own box.
@@ -254,7 +268,7 @@ import { technologies } from '@/data/tech';
       frames.push({
         offset: t,
         transform: `translate(${tx0 * (1 - p)}px, ${ty0 * (1 - p)}px) scale(${sx}, ${sy})`,
-        borderRadius: `${r / sx}px / ${r / sy}px`,
+        ...(lite.matches ? {} : { borderRadius: `${r / sx}px / ${r / sy}px` }),
         // Fade in while leaving the card; stay solid while closing so it
         // lands on the card fully opaque.
         opacity: opening ? Math.min(1, t / 0.15) : 1,
@@ -316,7 +330,7 @@ import { technologies } from '@/data/tech';
             {
               offset: 0,
               opacity: 0,
-              filter: isImage ? 'blur(10px)' : 'blur(6px)',
+              ...blur(isImage ? 10 : 6),
               transform: isImage ? 'scale(0.85) rotate(-6deg)' : 'translateY(10px)',
             },
           ],
@@ -367,8 +381,8 @@ import { technologies } from '@/data/tech';
       items.forEach((el, i) =>
         el.animate(
           [
-            { opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' },
-            { opacity: 1, transform: 'none', filter: 'blur(0)' },
+            { opacity: 0, transform: 'translateY(14px)', ...blur(6) },
+            { opacity: 1, transform: 'none', ...blur(0) },
           ],
           { duration: 650, delay: delays[i], easing: EASE_OUT, fill: 'backwards' }
         )
@@ -377,8 +391,8 @@ import { technologies } from '@/data/tech';
       // Logo: comes into focus with a slight turn, alongside the header.
       logo?.animate(
         [
-          { offset: 0, opacity: 0, transform: 'scale(1.1) rotate(-8deg)', filter: 'blur(10px)' },
-          { opacity: 1, transform: 'none', filter: 'blur(0)' },
+          { offset: 0, opacity: 0, transform: 'scale(1.1) rotate(-8deg)', ...blur(10) },
+          { opacity: 1, transform: 'none', ...blur(0) },
         ],
         { duration: 900, delay: CONTENT_START + 40, easing: EASE_OUT, fill: 'backwards' }
       );
@@ -419,14 +433,11 @@ import { technologies } from '@/data/tech';
       const out = { duration: 160, easing: EASE_OUT, fill: 'forwards' } as const;
       [...groups, ...fades, glow].forEach((el) =>
         el?.animate(
-          [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)', filter: 'blur(4px)' }],
+          [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)', ...blur(4) }],
           out
         )
       );
-      logo?.animate(
-        [{ opacity: 1 }, { opacity: 0, transform: 'scale(0.9)', filter: 'blur(8px)' }],
-        out
-      );
+      logo?.animate([{ opacity: 1 }, { opacity: 0, transform: 'scale(0.9)', ...blur(8) }], out);
 
       const morph = shell.animate(morphFrames(card, shell, false), {
         duration: CLOSE,

@@ -7,7 +7,10 @@ const isHome = Astro.url.pathname === '/';
 const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
 ---
 
-<div id="navbar" class="absolute top-0 left-0 z-50 w-full transform transition-all duration-300">
+<div
+  id="navbar"
+  class="absolute top-0 left-0 z-50 w-full transition-[translate,background-color] duration-300"
+>
   {/* Mobile Menu */}
   <MobileMenu />
 
@@ -36,7 +39,13 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
 
       if (currentScroll > window.innerHeight * 0.8) {
         navbar?.classList.remove('absolute', 'hidden');
-        navbar?.classList.add('fixed', 'bg-background/80', 'backdrop-blur-lg', 'shadow-md');
+        navbar?.classList.add(
+          'fixed',
+          'bg-background/95',
+          'md:bg-background/80',
+          'md:backdrop-blur-lg',
+          'shadow-md'
+        );
 
         if (currentScroll < lastScroll) {
           navbar?.classList.remove('-translate-y-full');
@@ -51,8 +60,9 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
           'hidden',
           'fixed',
           '-translate-y-full',
-          'bg-background/80',
-          'backdrop-blur-lg',
+          'bg-background/95',
+          'md:bg-background/80',
+          'md:backdrop-blur-lg',
           'shadow-md'
         );
       } else {
@@ -61,8 +71,9 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
           'fixed',
           '-translate-y-full',
           'translate-y-0',
-          'bg-background/80',
-          'backdrop-blur-lg',
+          'bg-background/95',
+          'md:bg-background/80',
+          'md:backdrop-blur-lg',
           'shadow-md'
         );
         navbar?.classList.add('absolute');
