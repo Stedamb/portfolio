@@ -163,6 +163,10 @@ const webPageSchema = {
           // position, so the class Lenis would render at idle is just `lenis`.
           document.documentElement.classList.add('lenis');
         });
+
+        // Modals (e.g. the Tech dialogs) pause smooth scrolling while open.
+        document.addEventListener('scroll:lock', () => lenis?.stop());
+        document.addEventListener('scroll:unlock', () => lenis?.start());
       }
 
       // Capture phase so this runs before the ClientRouter's own click handler.

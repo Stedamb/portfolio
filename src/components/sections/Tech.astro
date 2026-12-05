@@ -1,34 +1,5 @@
 ---
-const technologies = [
-  {
-    name: '🚀 Astro',
-    shortName: 'Astro',
-    description: 'The all-in-one web framework designed for speed and content-focused websites.',
-    outline: '/icons/astro-outline.svg',
-    filled: '/icons/astro.svg',
-    gradient: 'bg-linear-to-br from-red-500/10 to-orange-500/10',
-    border: 'hover:border-orange-600',
-  },
-  {
-    name: '<span class="filter grayscale">🔼</span> Next.js',
-    shortName: 'Next.js',
-    description: 'The React framework for production, offering hybrid static & server rendering.',
-    outline: '/icons/nextjs-outline.svg',
-    filled: '/icons/nextjs.svg',
-    gradient: 'bg-linear-to-br from-zinc-500/10 to-slate-500/10',
-    border: 'hover:border-slate-300',
-  },
-  {
-    name: '⚛️ React',
-    shortName: 'React',
-    description:
-      'The most popular JavaScript library for building user interfaces. It allows you to create dynamic and interactive web applications with ease.',
-    outline: '/icons/react-outline.svg',
-    filled: '/icons/react.svg',
-    gradient: 'bg-linear-to-br from-blue-500/10 to-cyan-500/10',
-    border: 'hover:border-cyan-600',
-  },
-] as const;
+import { technologies } from '@/data/tech';
 ---
 
 <section id="tech" class="relative overflow-hidden py-20">
@@ -43,19 +14,32 @@ const technologies = [
       <div class="grid grid-cols-2 gap-2 rounded-xl border border-white/12.5 bg-black/20 p-2 lg:gap-4 lg:p-4">
         {technologies.map((tech) => (
           <div
-            class={`group relative overflow-hidden rounded-lg p-6 backdrop-blur-xs transition-all duration-300 ${tech.name === '⚛️ React' ? 'col-span-2' : ''} ${tech.gradient} cursor-pointer border border-white/12.5 bg-white/5 hover:bg-white/10 ${tech.border} `}
+            data-tech-card={tech.id}
+            class={`group relative overflow-hidden rounded-lg p-6 backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.98] ${tech.id === 'react' ? 'col-span-2' : ''} ${tech.gradient} has-focus-visible:ring-foreground/60 cursor-pointer border border-white/12.5 bg-white/5 hover:bg-white/10 has-focus-visible:ring-2 ${tech.border} `}
           >
             <div class="flex items-center justify-between">
               <div class="flex flex-col transition-opacity duration-300 lg:group-hover:opacity-100">
-                <h3 class="mb-2 text-xl font-semibold transition-colors duration-300">
-                  <Fragment set:html={tech.name} />
+                <h3
+                  data-card-reveal
+                  class="mb-2 text-xl font-semibold transition-colors duration-300"
+                >
+                  <button
+                    type="button"
+                    data-tech-open={tech.id}
+                    aria-haspopup="dialog"
+                    aria-controls={`tech-dialog-${tech.id}`}
+                    class="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                  >
+                    <Fragment set:html={tech.name} />
+                  </button>
                 </h3>
-                <p class="text-foreground lg:text-muted-foreground/80 text-sm">
+                <p data-card-reveal class="text-foreground lg:text-muted-foreground/80 text-sm">
                   {tech.description}
                 </p>
               </div>
               <div class="-z-10 lg:relative lg:h-[100px] lg:w-[200px] lg:overflow-hidden">
                 <img
+                  data-card-reveal
                   src={tech.outline}
                   alt={`${tech.shortName} logo outline`}
                   title={`${tech.shortName} logo`}
@@ -65,6 +49,7 @@ const technologies = [
                   class="absolute inset-0 h-full w-full scale-150 transform object-contain opacity-0 transition-opacity duration-300 lg:opacity-100 lg:group-hover:opacity-0"
                 />
                 <img
+                  data-card-reveal
                   src={tech.filled}
                   alt={`${tech.shortName} logo`}
                   title={`${tech.shortName} logo`}
@@ -80,4 +65,435 @@ const technologies = [
       </div>
     </div>
   </div>
+
+  {technologies.map((tech) => (
+    <dialog
+      id={`tech-dialog-${tech.id}`}
+      data-tech-dialog={tech.id}
+      aria-labelledby={`tech-dialog-${tech.id}-title`}
+      class="tech-dialog text-foreground m-auto max-h-none w-[min(40rem,calc(100vw-2rem))] max-w-none overflow-visible bg-transparent p-0"
+    >
+      <!-- Shell: the box that grows out of the card. Kept separate from the content so it can scale without stretching text. -->
+      <div
+        data-tech-shell
+        aria-hidden="true"
+        class={`pointer-events-none absolute inset-0 overflow-hidden rounded-2xl border shadow-2xl ${tech.accent.border} bg-background/90 backdrop-blur-xl`}
+      >
+        <div class={`absolute inset-0 ${tech.gradient}`}></div>
+        <div
+          data-tech-glow
+          class={`absolute top-1/2 -right-20 size-80 -translate-y-1/2 rounded-full blur-3xl ${tech.accent.glow}`}
+        ></div>
+      </div>
+
+      <div
+        data-lenis-prevent
+        class="relative grid max-h-[calc(100dvh-2rem)] grid-cols-1 gap-6 overflow-x-hidden overflow-y-auto p-6 md:grid-cols-[minmax(0,1fr)_9rem] md:gap-6 md:p-8"
+      >
+        <button
+          type="button"
+          data-tech-close
+          data-reveal-fade
+          aria-label={`Close ${tech.shortName} details`}
+          class="text-muted-foreground hover:text-foreground focus-visible:ring-foreground/60 absolute top-3 right-3 z-10 grid size-9 cursor-pointer place-items-center rounded-full border border-white/12.5 bg-white/5 transition-colors hover:bg-white/10 focus-visible:ring-2 focus-visible:outline-none"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            class="size-4"
+          >
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <!-- Text: left -->
+        <div class="flex flex-col gap-4 md:order-1">
+          <header data-reveal="0">
+            <p class={`mb-1 text-xs font-medium tracking-widest uppercase ${tech.accent.text}`}>
+              Tech I Use
+            </p>
+            <h3 id={`tech-dialog-${tech.id}-title`} class="font-serif text-3xl italic">
+              {tech.shortName}
+            </h3>
+            <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{tech.what}</p>
+          </header>
+
+          <div data-reveal="1">
+            <h4 class="mb-2 text-base font-semibold">How I used it</h4>
+            <ul class="flex flex-col gap-2">
+              {tech.usage.map((item) => (
+                <li class="flex gap-3 text-sm leading-relaxed">
+                  <span
+                    class={`mt-2 size-1.5 shrink-0 rounded-full bg-current ${tech.accent.text}`}
+                    aria-hidden="true"
+                  ></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div data-reveal="2">
+            <h4 class="mb-2 text-base font-semibold">Why it helps</h4>
+            <ul class="flex flex-col gap-1.5">
+              {tech.advantages.map((item) => (
+                <li class="flex gap-3 text-sm leading-relaxed">
+                  <svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class={`mt-0.5 size-4 shrink-0 ${tech.accent.text}`}
+                  >
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Logo: right (top on mobile) -->
+        <div class="order-first flex items-center justify-center md:order-2">
+          <img
+            data-tech-logo
+            src={tech.filled}
+            alt={`${tech.shortName} logo`}
+            loading="lazy"
+            width="104"
+            height="42"
+            class="h-24 w-auto object-contain drop-shadow-[0_0_40px_rgba(255,255,255,0.15)] md:h-40 md:w-full md:scale-150"
+          />
+        </div>
+      </div>
+    </dialog>
+  ))}
 </section>
+
+<style>
+  .tech-dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+    backdrop-filter: blur(6px);
+  }
+  [data-tech-shell] {
+    transform-origin: top left;
+  }
+</style>
+
+<script>
+  /*
+   * Choreography:
+   *  - Open: the shell carries the move (750ms, iOS-like curve). Content
+   *    cascades in over its last stretch, one item at a time, with gaps that
+   *    shrink as the list goes on (non-uniform stagger).
+   *  - Close: content leaves together and fast, the shell returns (430ms),
+   *    and the card's content cascades back while the shell dissolves into it.
+   *  - Escape (keyboard) skips the morph and closes with a quick fade.
+   */
+  const OPEN = 750;
+  const CLOSE = 430;
+  const CLOSE_DELAY = 50;
+  const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)';
+  const EASE_DRAWER = 'cubic-bezier(0.32, 0.72, 0, 1)';
+  // On-screen movement back to the card: ease-in-out family, short tail.
+  const EASE_IN_OUT = 'cubic-bezier(0.55, 0, 0.1, 1)';
+  const CARD_RADIUS = 8;
+  const DIALOG_RADIUS = 16;
+  const STEPS = 24;
+
+  // Content stagger: first item at CONTENT_START, gaps shrink from
+  // FIRST_GAP by GAP_DECAY per item (never below MIN_GAP).
+  const CONTENT_START = 280;
+  const FIRST_GAP = 55;
+  const GAP_DECAY = 0.92;
+  const MIN_GAP = 30;
+
+  function staggerDelays(count: number) {
+    const delays: number[] = [];
+    let delay = CONTENT_START;
+    let gap = FIRST_GAP;
+    for (let i = 0; i < count; i++) {
+      delays.push(Math.round(delay));
+      delay += gap;
+      gap = Math.max(MIN_GAP, gap * GAP_DECAY);
+    }
+    return delays;
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /**
+   * Keyframes that morph the shell from the card's box to its own box.
+   * Each frame corrects the border radius for the current scale, so the
+   * corners stay round instead of stretching. Progress is linear across the
+   * frames; the animation's easing maps time onto it.
+   */
+  function morphFrames(card: Element, shell: Element, opening: boolean): Keyframe[] {
+    const c = card.getBoundingClientRect();
+    const s = shell.getBoundingClientRect();
+    const sx0 = c.width / s.width;
+    const sy0 = c.height / s.height;
+    const tx0 = c.left - s.left;
+    const ty0 = c.top - s.top;
+
+    const frames: Keyframe[] = [];
+    for (let i = 0; i <= STEPS; i++) {
+      const t = i / STEPS;
+      const p = opening ? t : 1 - t; // 0 = card, 1 = dialog
+      const sx = sx0 + (1 - sx0) * p;
+      const sy = sy0 + (1 - sy0) * p;
+      const r = CARD_RADIUS + (DIALOG_RADIUS - CARD_RADIUS) * p;
+      frames.push({
+        offset: t,
+        transform: `translate(${tx0 * (1 - p)}px, ${ty0 * (1 - p)}px) scale(${sx}, ${sy})`,
+        borderRadius: `${r / sx}px / ${r / sy}px`,
+        // Fade in while leaving the card; stay solid while closing so it
+        // lands on the card fully opaque.
+        opacity: opening ? Math.min(1, t / 0.15) : 1,
+      });
+    }
+    return frames;
+  }
+
+  function backdrop(dialog: HTMLDialogElement, from: number, to: number, duration: number) {
+    try {
+      dialog.animate([{ opacity: from }, { opacity: to }], {
+        duration,
+        easing: EASE_OUT,
+        fill: 'forwards',
+        pseudoElement: '::backdrop',
+      });
+    } catch {
+      // ::backdrop animations unsupported: it simply appears.
+    }
+  }
+
+  function setScrollLock(locked: boolean) {
+    document.documentElement.style.overflow = locked ? 'hidden' : '';
+    document.dispatchEvent(new CustomEvent(locked ? 'scroll:lock' : 'scroll:unlock'));
+  }
+
+  function setup(dialog: HTMLDialogElement) {
+    if (dialog.dataset.ready) return;
+    dialog.dataset.ready = 'true';
+
+    const id = dialog.dataset.techDialog;
+    const card = document.querySelector<HTMLElement>(`[data-tech-card="${id}"]`);
+    const trigger = document.querySelector<HTMLButtonElement>(`[data-tech-open="${id}"]`);
+    const shell = dialog.querySelector<HTMLElement>('[data-tech-shell]');
+    const glow = dialog.querySelector<HTMLElement>('[data-tech-glow]');
+    const logo = dialog.querySelector<HTMLElement>('[data-tech-logo]');
+    const groups = Array.from(dialog.querySelectorAll<HTMLElement>('[data-reveal]'));
+    // Each group cascades item by item: header lines, then heading + list items.
+    const items = groups.flatMap((g) =>
+      Array.from(g.querySelectorAll<HTMLElement>(':scope > p, :scope > h3, :scope > h4, li'))
+    );
+    const delays = staggerDelays(items.length);
+    const fades = Array.from(dialog.querySelectorAll<HTMLElement>('[data-reveal-fade]'));
+    if (!card || !trigger || !shell) return;
+
+    const cardItems = Array.from(card.querySelectorAll<HTMLElement>('[data-card-reveal]'));
+    let closing = false;
+
+    /**
+     * The card comes back as one block while the shell dissolves into it.
+     * Only the start frame is given, so each element returns to its own
+     * resting styles (e.g. the logo images keep their own opacity).
+     */
+    const revealCard = () => {
+      cardItems.forEach((el, i) => {
+        const isImage = el instanceof HTMLImageElement;
+        el.animate(
+          [
+            {
+              offset: 0,
+              opacity: 0,
+              filter: isImage ? 'blur(10px)' : 'blur(6px)',
+              transform: isImage ? 'scale(0.85) rotate(-6deg)' : 'translateY(10px)',
+            },
+          ],
+          { duration: isImage ? 650 : 500, delay: i * 55, easing: EASE_OUT, fill: 'backwards' }
+        );
+      });
+    };
+
+    const stopAll = () => {
+      dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      card.getAnimations().forEach((a) => a.cancel());
+    };
+
+    const open = () => {
+      if (dialog.open) return;
+      setScrollLock(true);
+      dialog.showModal();
+
+      if (reducedMotion.matches) {
+        dialog.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+        return;
+      }
+
+      shell.animate(morphFrames(card, shell, true), { duration: OPEN, easing: EASE_DRAWER });
+      backdrop(dialog, 0, 1, OPEN);
+      card.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 280,
+        easing: EASE_OUT,
+        fill: 'forwards',
+      });
+
+      glow?.animate([{ opacity: 0, transform: 'scale(0.6)' }, { opacity: 1 }], {
+        duration: 1100,
+        delay: 220,
+        easing: EASE_OUT,
+        fill: 'backwards',
+      });
+      fades.forEach((el) =>
+        el.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 500,
+          delay: CONTENT_START,
+          easing: EASE_OUT,
+          fill: 'backwards',
+        })
+      );
+
+      // Content: cascades in item by item, blur → sharp while rising.
+      items.forEach((el, i) =>
+        el.animate(
+          [
+            { opacity: 0, transform: 'translateY(14px)', filter: 'blur(6px)' },
+            { opacity: 1, transform: 'none', filter: 'blur(0)' },
+          ],
+          { duration: 650, delay: delays[i], easing: EASE_OUT, fill: 'backwards' }
+        )
+      );
+
+      // Logo: comes into focus with a slight turn, alongside the header.
+      logo?.animate(
+        [
+          { offset: 0, opacity: 0, transform: 'scale(1.1) rotate(-8deg)', filter: 'blur(10px)' },
+          { opacity: 1, transform: 'none', filter: 'blur(0)' },
+        ],
+        { duration: 900, delay: CONTENT_START + 40, easing: EASE_OUT, fill: 'backwards' }
+      );
+    };
+
+    /** Quick, morph-free close for keyboard (Escape) and reduced motion. */
+    const closeQuick = async () => {
+      if (!dialog.open || closing) return;
+      closing = true;
+      stopAll();
+      if (!reducedMotion.matches) {
+        const fade = dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 200,
+          easing: EASE_OUT,
+          fill: 'forwards',
+        });
+        backdrop(dialog, 1, 0, 200);
+        try {
+          await fade.finished;
+        } catch {
+          // Cancelled.
+        }
+      }
+      if (dialog.open) dialog.close();
+    };
+
+    const close = async () => {
+      if (!dialog.open || closing) return;
+      if (reducedMotion.matches) {
+        closeQuick();
+        return;
+      }
+
+      closing = true;
+      stopAll();
+
+      // Exits are simultaneous, shorter and simpler: everything goes at once.
+      const out = { duration: 160, easing: EASE_OUT, fill: 'forwards' } as const;
+      [...groups, ...fades, glow].forEach((el) =>
+        el?.animate(
+          [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-6px)', filter: 'blur(4px)' }],
+          out
+        )
+      );
+      logo?.animate(
+        [{ opacity: 1 }, { opacity: 0, transform: 'scale(0.9)', filter: 'blur(8px)' }],
+        out
+      );
+
+      const morph = shell.animate(morphFrames(card, shell, false), {
+        duration: CLOSE,
+        delay: CLOSE_DELAY,
+        easing: EASE_IN_OUT,
+        fill: 'forwards',
+      });
+      backdrop(dialog, 1, 0, CLOSE + CLOSE_DELAY);
+      // Keep the card hidden under the shell until it lands.
+      const hideCard = card.animate([{ opacity: 0 }, { opacity: 0 }], {
+        duration: 1,
+        fill: 'forwards',
+      });
+
+      try {
+        // Just before landing: show the card, bring its content back and
+        // dissolve the shell into it, overlapping the end of the move.
+        await new Promise((resolve) => setTimeout(resolve, CLOSE_DELAY + CLOSE * 0.8));
+        if (!dialog.open) return;
+        hideCard.cancel();
+        revealCard();
+        const dissolve = shell.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 260,
+          easing: EASE_OUT,
+          fill: 'forwards',
+        });
+        await Promise.all([morph.finished, dissolve.finished]);
+      } catch {
+        // Cancelled: the dialog was closed some other way.
+      }
+      if (dialog.open) dialog.close();
+    };
+
+    trigger.addEventListener('click', open);
+    dialog.querySelector('[data-tech-close]')?.addEventListener('click', close);
+
+    // Click on the backdrop (the dialog element itself, outside the content).
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) close();
+    });
+
+    // Escape is a keyboard action: no morph, just a quick fade.
+    dialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeQuick();
+    });
+
+    dialog.addEventListener('close', () => {
+      closing = false;
+      dialog.getAnimations({ subtree: true }).forEach((a) => a.cancel());
+      // Leave the card's re-entry running if it is mid-way; otherwise reset it.
+      if (!card.getAnimations().some((a) => a.playState === 'running')) {
+        card.getAnimations().forEach((a) => a.cancel());
+      }
+      setScrollLock(false);
+      trigger.focus({ preventScroll: true });
+    });
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLDialogElement>('[data-tech-dialog]').forEach(setup);
+  });
+
+  // Close any open dialog before the ClientRouter swaps the page.
+  document.addEventListener('astro:before-swap', () => {
+    document
+      .querySelectorAll<HTMLDialogElement>('dialog[data-tech-dialog][open]')
+      .forEach((d) => d.close());
+  });
+</script>
