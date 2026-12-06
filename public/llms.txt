@@ -27,6 +27,7 @@
   - Live: [stedamb.dev](https://www.stedamb.dev)
   - Source: [github.com/Stedamb/portfolio](https://github.com/Stedamb/portfolio)
 - **AnimaNoire**: website for a tattoo studio in Rimini, with content managed in a CMS. Astro, Sanity.
+  - Case study: [stedamb.dev/projects/anima-noire](https://www.stedamb.dev/projects/anima-noire)
   - Live: [anima-noire.vercel.app](https://anima-noire.vercel.app)
   - Source: [github.com/Stedamb/animanoire](https://github.com/Stedamb/animanoire)
 - **Videomaker Portfolio**: video-focused portfolio and travel journal. Astro, React islands, View Transitions.
@@ -34,9 +35,14 @@
   - Live: [videomaker-psi.vercel.app](https://videomaker-psi.vercel.app)
   - Source: [github.com/Stedamb/videomaker-portfolio](https://github.com/Stedamb/videomaker-portfolio)
 - **Brut-folio**: photography portfolio with Payload CMS, live preview and a WebGL ASCII hero. Astro, Payload, Next.js, Postgres.
+  - Case study: [stedamb.dev/projects/brut-folio](https://www.stedamb.dev/projects/brut-folio)
   - CMS admin: [minimal-portfolio-cms.vercel.app/admin](https://minimal-portfolio-cms.vercel.app/admin)
   - Live: [brut-folio.vercel.app](https://brut-folio.vercel.app)
   - Source: [github.com/Stedamb/brut-folio](https://github.com/Stedamb/brut-folio)
+- **SmartPlants**: DIY plant care with an ESP8266 that waters the plant and reports to a live dashboard. ESP8266 firmware, React, Supabase.
+  - Case study: [stedamb.dev/projects/smartplants](https://www.stedamb.dev/projects/smartplants)
+  - Live: [smart-plants.vercel.app](https://smart-plants.vercel.app)
+  - Source: [github.com/Stedamb/smartplants](https://github.com/Stedamb/smartplants)
 - **Journal**: personal journal of short essays, written in Markdown. Astro, Tailwind CSS.
   - Live: [personal-journal-chi.vercel.app](https://personal-journal-chi.vercel.app)
   - Source: [github.com/Stedamb/journal](https://github.com/Stedamb/journal)

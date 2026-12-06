@@ -1,5 +1,8 @@
+import animanoire from '@/assets/animanoire.webp';
 import bigbenchapp from '@/assets/bigbenchapp.webp';
+import brutfolio from '@/assets/brutfolio.webp';
 import daleninbarbershop from '@/assets/daleninbarbershop.webp';
+import smartplants from '@/assets/smartplants.webp';
 import videoJournal from '@/assets/video-journal.webp';
 import type { ImageMetadata } from 'astro';
 
@@ -74,6 +77,82 @@ export const projects: Project[] = [
       'Live on the web with 450+ official benches and 70+ under construction, sign-in with Google, a visited-benches passport, a guestbook with multi-photo posts and an Android build. Next on the roadmap: moderation roles enforced by RLS, a CI pipeline with RLS policy tests, and client-side image compression before upload.',
   },
   {
+    slug: 'brut-folio',
+    title: 'Brut-folio',
+    description:
+      'Photography portfolio on Payload CMS, with live preview, scheduled publishing, an MCP endpoint and an ASCII Berlin skyline drawn by a WebGL shader.',
+    image: brutfolio,
+    color: 'blue',
+    border: 'hover:border-cyan-600',
+    github: 'https://github.com/Stedamb/brut-folio',
+    demo: 'https://brut-folio.vercel.app',
+    year: '2024–2026',
+    kind: 'Personal project',
+    stack: ['Astro', 'Payload CMS', 'Next.js', 'Postgres', 'WebGL', 'Vercel Blob', 'Playwright'],
+    challenge:
+      'A photography portfolio that is also a worked example of a modern headless CMS for a small editorial site. The editor needs drafts, versions, scheduling, two languages and a live preview; the public site has to stay fast and cached, and still show a change the moment it is published.',
+    approach: [
+      {
+        title: 'Two apps, one monorepo',
+        body: 'A pnpm monorepo: Payload 3 on Next.js 16 for the admin, the REST API and the MCP endpoint, with Postgres (PGlite locally, Neon in production) and media on Vercel Blob; and a plain Astro site with no UI framework for the public pages. A shared package holds what both need, such as the signed live-preview token.',
+      },
+      {
+        title: 'Cached on the CDN, purged by tag',
+        body: 'Every page is server-rendered and cached on Vercel’s CDN with cache tags. When content is published, a CMS hook works out which tags changed (old and new state together) and purges just those, so unpublishing or moving a photo refreshes every page that showed it. Drafts and autosaves never purge.',
+      },
+      {
+        title: 'Live preview without admin cookies',
+        body: 'The admin shows the real page next to the form and re-renders it from the unsaved state as you type, in the language you are editing. The preview iframe carries a token signed for exactly that document and locale, so the public site never needs the editor’s session.',
+      },
+      {
+        title: 'A public demo that can’t break anything',
+        body: 'Anyone can sign in to the admin with a read-only demo account and try live preview: a demo-guard plugin turns Save and Publish into a notice, silently rejects autosave and hides users, submissions and API keys. An MCP endpoint lets Claude Code read content and draft changes, with per-tool permissions on each API key.',
+      },
+      {
+        title: 'An ASCII Berlin that follows the weather',
+        body: 'The hero is a Berlin skyline drawn by WebGL fragment shaders in two passes: the scene, then a print pass that picks a glyph for each cell by its measured ink. The real weather in Berlin, cached on the CDN for 15 minutes, brings clouds, rain, snow or fog; birds and planes cross the sky, and a few easter eggs hide in it. It caps at 30 fps and pauses off-screen.',
+      },
+    ],
+    outcome:
+      'Live, with the admin open to the public demo. Italian and English, a contact form built with Payload’s form builder, scheduled publishing through a Vercel Schedule, and integration and Playwright end-to-end tests. A Lab section is ready for the next experiments.',
+  },
+  {
+    slug: 'anima-noire',
+    title: 'AnimaNoire',
+    description:
+      'Website for a tattoo studio in Rimini: artists, gallery and merch, with content the studio edits itself in Sanity. Built with Astro.',
+    image: animanoire,
+    color: 'pink',
+    border: 'hover:border-pink-600',
+    github: 'https://github.com/Stedamb/animanoire',
+    demo: 'https://anima-noire.vercel.app',
+    year: '2024–2026',
+    kind: 'Client website',
+    stack: ['Astro', 'React', 'Sanity', 'Tailwind CSS', 'Motion', 'Embla Carousel'],
+    challenge:
+      'A tattoo studio sells with images: each artist has a style, and clients pick the artist before the date. The studio needed a site that shows every artist’s portfolio, and a way to add new work and new artists on its own, without asking a developer.',
+    approach: [
+      {
+        title: 'The studio edits, the site follows',
+        body: 'Content lives in Sanity, with a Studio in the same repository: artists, artworks, techniques and merch are document types the studio fills in. The site reads them with typed GROQ helpers at build time, and every artist gets their own page generated from the CMS.',
+      },
+      {
+        title: 'Static and quick',
+        body: 'Astro’s static output, with React only in the islands that need it: the carousels, the gallery grid with its lightbox and the mobile menu. Images come from Sanity’s image pipeline at the size each slot needs.',
+      },
+      {
+        title: 'A loader with the studio’s mark',
+        body: 'On the first visit of a session the logo draws its outline, then fills in. The loader closes when its animations have actually finished instead of after a fixed delay, and an inline script removes it before the first paint once it has been seen.',
+      },
+      {
+        title: 'Scripts that survive client navigation',
+        body: 'The site uses Astro’s client router, which runs each script once per session. Every script registers its listeners once, does its work on each page load and cleans up before the next swap: the pattern that fixed a black screen when coming back to the home page.',
+      },
+    ],
+    outcome:
+      'Live, with the studio managing artists and works in Sanity Studio. Started in 2024 on Sanity’s Astro template and moved in 2026 to Astro 7, Tailwind 4 and Sanity Studio 6, with the vector logo, the new loader and a CI check on every pull request.',
+  },
+  {
     slug: 'da-lenin-barber-shop',
     title: 'Da Lenin Barber Shop',
     description:
@@ -140,6 +219,42 @@ export const projects: Project[] = [
     ],
     outcome:
       'Live, and adding a video takes one file and one entry in the data list. Started in 2024 and moved to Astro 7, React 19 and Tailwind 4 in 2026.',
+  },
+  {
+    slug: 'smartplants',
+    title: 'SmartPlants',
+    description:
+      'DIY plant care with an ESP8266: it reads the soil, waters the plant and reports to a live dashboard. React, Supabase and C++ firmware.',
+    image: smartplants,
+    color: 'green',
+    border: 'hover:border-teal-600',
+    github: 'https://github.com/Stedamb/smartplants',
+    demo: 'https://smart-plants.vercel.app',
+    year: '2023–2026',
+    kind: 'Side project',
+    stack: ['ESP8266', 'C++', 'PlatformIO', 'React', 'TypeScript', 'Supabase', 'Tailwind CSS'],
+    challenge:
+      'A plant that waters itself, and a page that shows how it is doing from anywhere. The hard part is the edge: a small board on home WiFi that must keep the plant alive when the network drops, and must not become a way into the database.',
+    approach: [
+      {
+        title: 'The board decides when to water',
+        body: 'The ESP8266 firmware reads the soil every second, shows the level on three LEDs and pulses the pump below the dry threshold (1 second on, 5 off, so the water soaks in). Watering never waits for the network: without WiFi it keeps the last thresholds it received.',
+      },
+      {
+        title: 'One endpoint, one token',
+        body: 'Every 30 seconds the board posts a reading to a Supabase Edge Function, and the reply carries the thresholds and any “water now” command. The board authenticates with its own token, stored only as a hash, which can post its readings and collect its commands and nothing else. It never holds a Supabase key.',
+      },
+      {
+        title: 'Public readings, private controls',
+        body: 'The dashboard updates in real time and shows the last 24 hours on a chart. Anyone can watch the plant; watering and thresholds need the owner’s login, enforced by Row Level Security in Postgres.',
+      },
+      {
+        title: 'Works on a fresh clone',
+        body: 'The dashboard reads from a data source interface with a Supabase and a simulated implementation, so it runs without a board or a .env, and a demo page shows it with simulated data. The status logic and the sync code have unit tests.',
+      },
+    ],
+    outcome:
+      'Live, with a landing page in three languages, the dashboard and the simulated demo. It began in 2023 as a landing page for the hardware and gained the live dashboard, the Edge Function and the firmware in 2026. Not there yet: notifications and more than one owner.',
   },
 ];
 
