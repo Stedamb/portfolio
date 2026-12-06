@@ -1,4 +1,5 @@
 ---
+import ListingLink from '@/components/ui/ListingLink.astro';
 import { technologies as allTechnologies, type Tech } from '@/data/tech';
 
 // The dialog logo is drawn as a line, then colored: that needs the SVG markup
@@ -179,24 +180,9 @@ const isWide = (index: number) =>
 
       <!-- Appears on hover of the grid (mouse devices); always visible on touch. -->
       {seeAll && (
-        <a
-          href="/tech"
-          class="see-all group/see text-muted-foreground hover:text-foreground focus-visible:text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm focus-visible:outline-none"
-        >
-          See all
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="size-3.5 transition-transform duration-200 ease-out group-hover/see:translate-x-0.5"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+        <div class="see-all">
+          <ListingLink href="/tech">See all</ListingLink>
+        </div>
       )}
     </div>
   </div>
@@ -357,7 +343,7 @@ const isWide = (index: number) =>
       translate: 0 -6px;
     }
     .tech-grid:hover .see-all,
-    .tech-grid:has(.see-all:focus-visible) .see-all {
+    .tech-grid:has(.see-all :focus-visible) .see-all {
       opacity: 1;
       translate: 0 0;
       transition:

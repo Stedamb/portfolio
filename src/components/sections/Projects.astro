@@ -2,6 +2,7 @@
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import Card from '@/components/ui/card.astro';
 import Button from '@/components/ui/button.astro';
+import ListingLink from '@/components/ui/ListingLink.astro';
 import { projects } from '@/data/projects';
 import { Image } from 'astro:assets';
 
@@ -119,14 +120,7 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
     </div>
     {shown.length < projects.length && (
       <div class="mt-12 flex justify-center">
-        <Button
-          href="/projects"
-          variant="outline"
-          class="group/all h-10 px-5 py-0 text-sm font-medium"
-        >
-          All {projects.length} projects
-          <ArrowRight className="size-4 transition-transform duration-200 ease-out group-hover/all:translate-x-0.5" />
-        </Button>
+        <ListingLink href="/projects">All {projects.length} projects</ListingLink>
       </div>
     )}
   </div>
