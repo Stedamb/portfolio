@@ -11,24 +11,8 @@ interface Props {
 const { href, class: className } = Astro.props;
 ---
 
-{/* The way from a home section to its full page. Same build as the hero's CV
-    button: a glass pill with the label centered and a hairline icon whose
-    circle is concentric with the rounded end (a 30px icon in a 45px pill,
-    6.5px inside the 1px border). Equal padding on both sides keeps the label
-    centered on the whole pill. */}
-<Button
-  href={href}
-  variant="outline"
-  size="fluid"
-  class={cn('group/listing relative h-9 w-auto px-12', className)}
->
-  <span>
-    <slot />
-  </span>
-  <svg
-    class="absolute top-1/2 right-[6.5px] size-6! -translate-y-1/2 opacity-85 transition-opacity duration-200 group-hover/listing:opacity-100"
-    aria-hidden="true"
-  >
-    <use href="/icons/icons.svg#arrow-right-circle"></use>
-  </svg>
+{/* The way from a home section to its full page: a glass pill as tall as the
+    hero's CV button. */}
+<Button href={href} variant="outline" size="fluid" class={cn('h-9 w-auto px-8', className)}>
+  <slot />
 </Button>

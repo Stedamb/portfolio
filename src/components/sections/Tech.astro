@@ -178,12 +178,7 @@ const isWide = (index: number) =>
         )}
       </div>
 
-      <!-- Appears on hover of the grid (mouse devices); always visible on touch. -->
-      {seeAll && (
-        <div class="see-all">
-          <ListingLink href="/tech">See all</ListingLink>
-        </div>
-      )}
+      {seeAll && <ListingLink href="/tech">All technologies</ListingLink>}
     </div>
   </div>
 
@@ -327,36 +322,6 @@ const isWide = (index: number) =>
   }
   [data-tech-shell] {
     transform-origin: top left;
-  }
-
-  /* "See all": on mouse devices it waits for the grid to be hovered, then drops in
-     from slightly above. Leaving is quicker than arriving. Touch keeps it visible. */
-  .see-all {
-    transition:
-      color 200ms ease,
-      opacity 150ms ease-in,
-      translate 150ms ease-in;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .see-all {
-      opacity: 0;
-      translate: 0 -6px;
-    }
-    .tech-grid:hover .see-all,
-    .tech-grid:has(.see-all :focus-visible) .see-all {
-      opacity: 1;
-      translate: 0 0;
-      transition:
-        color 200ms ease,
-        opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
-        translate 250ms cubic-bezier(0.23, 1, 0.32, 1);
-    }
-  }
-  /* Reduced motion: fade only, no drop. */
-  @media (prefers-reduced-motion: reduce) {
-    .see-all {
-      translate: none !important;
-    }
   }
 </style>
 
