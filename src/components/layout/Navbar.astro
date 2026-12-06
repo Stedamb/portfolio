@@ -116,7 +116,7 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   initLiquidGlass();
   document.addEventListener('astro:after-swap', initLiquidGlass);
   document.addEventListener('astro:before-swap', () =>
-    releaseLiquidGlass((el) => !!el.closest('#navbar, #cookie-consent-banner'))
+    releaseLiquidGlass((el) => !!el.closest('#navbar, #cookie-consent-banner, #cookie-preferences'))
   );
 
   /**

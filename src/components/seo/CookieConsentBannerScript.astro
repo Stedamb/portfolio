@@ -36,24 +36,79 @@
       el.classList.add('cookie-enter');
     }
 
-    function accept() {
-      setCookie('accepted');
-      hideBanner(window.__loadGTM);
+    function answer() {
+      return (document.cookie.match(/(?:^|; )cookie-consent=([^;]*)/) || [])[1];
     }
 
-    function reject() {
-      setCookie('rejected');
-      hideBanner();
+    // Google Analytics' own cookies, on whichever domain it set them.
+    function clearAnalyticsCookies() {
+      var host = location.hostname;
+      var domains = ['', '; domain=' + host, '; domain=.' + host.replace(/^www\./, '')];
+      document.cookie.split('; ').forEach(function (pair) {
+        var name = pair.split('=')[0];
+        if (name.indexOf('_ga') !== 0) return;
+        domains.forEach(function (domain) {
+          document.cookie = name + '=; path=/; max-age=0' + domain;
+        });
+      });
     }
 
-    window.__cookieAccept = accept;
-    window.__cookieReject = reject;
+    function choose(analytics) {
+      var before = answer();
+      setCookie(analytics ? 'accepted' : 'rejected');
+      var done = analytics ? window.__loadGTM : undefined;
+      // GTM can't be unloaded: withdrawing consent clears its cookies and
+      // starts the page again without it.
+      if (!analytics && before === 'accepted') {
+        clearAnalyticsCookies();
+        done = function () {
+          location.reload();
+        };
+      }
+      if (el && !el.classList.contains('hidden')) hideBanner(done);
+      else if (done) done();
+    }
+
+    var dialog = document.getElementById('cookie-preferences');
+    var analyticsBox = dialog && dialog.querySelector('input[name="analytics"]');
+
+    function setScrollLock(locked) {
+      document.documentElement.style.overflow = locked ? 'hidden' : '';
+      document.dispatchEvent(new CustomEvent(locked ? 'scroll:lock' : 'scroll:unlock'));
+    }
+
+    function openPreferences() {
+      if (!dialog || dialog.open) return;
+      analyticsBox.checked = answer() === 'accepted';
+      dialog.returnValue = '';
+      dialog.showModal();
+      setScrollLock(true);
+    }
+
+    if (dialog) {
+      dialog.addEventListener('close', function () {
+        setScrollLock(false);
+        if (dialog.returnValue === 'save') choose(analyticsBox.checked);
+      });
+      // A click on the backdrop closes it, as Escape does.
+      dialog.addEventListener('click', function (event) {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+
+    window.__cookieAccept = function () {
+      choose(true);
+    };
+    window.__cookieReject = function () {
+      choose(false);
+    };
+    window.__cookiePreferences = openPreferences;
 
     // Inline scripts run once per visit: the banner persists across pages.
-    var answer = (document.cookie.match(/(?:^|; )cookie-consent=([^;]*)/) || [])[1];
-    if (answer === 'accepted') window.__loadGTM();
+    var saved = answer();
+    if (saved === 'accepted') window.__loadGTM();
     // Shown with the first paint, not after a delay: as the largest text on a
     // first visit, a late banner would be the page's LCP.
-    else if (answer !== 'rejected') showBanner();
+    else if (saved !== 'rejected') showBanner();
   })();
 </script>

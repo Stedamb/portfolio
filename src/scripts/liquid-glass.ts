@@ -8,7 +8,7 @@
  * Elsewhere the elements keep their own CSS blur.
  *
  * `data-glass="name"` gives the filter a fixed id (`glass-name`), for CSS that
- * needs to point at it.
+ * needs to point at it. `data-glass-blur` sets the blur radius (default 2).
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -92,12 +92,15 @@ const resizes =
 function attach(el: HTMLElement) {
   if (filters.has(el)) return;
   const id = el.dataset.glass ? `glass-${el.dataset.glass}` : `glass-${nextId++}`;
+  // Surfaces that carry text ask for a stronger blur, so the page behind
+  // doesn't read through them.
+  const blur = Number(el.dataset.glassBlur) || 2;
 
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('aria-hidden', 'true');
   svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none';
   svg.innerHTML = `<filter id="${id}" x="0" y="0" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-    <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur"/>
+    <feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="blur"/>
     <feImage x="0" y="0" preserveAspectRatio="none" result="map"/>
     <feDisplacementMap in="blur" in2="map" xChannelSelector="R" yChannelSelector="G" result="bent"/>
     <feColorMatrix in="bent" type="saturate" values="1.6"/>

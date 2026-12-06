@@ -12,7 +12,7 @@ import { site } from '@/data/site';
         </span>{' '}
         by <span class="font-serif italic">{site.name}</span>
       </span>
-      <div class="text-muted-foreground flex items-center gap-2 text-xs">
+      <div class="text-muted-foreground flex flex-wrap items-center justify-center gap-2 text-xs">
         <a href="/privacy-policy" class="hover:text-foreground underline-offset-4 hover:underline">
           Privacy Policy
         </a>
@@ -24,6 +24,16 @@ import { site } from '@/data/site';
         >
           Cookie Policy
         </a>
+        <span class="opacity-30">|</span>
+        <button
+          type="button"
+          onclick="window.__cookiePreferences()"
+          aria-haspopup="dialog"
+          aria-controls="cookie-preferences"
+          class="hover:text-foreground cursor-pointer underline-offset-4 hover:underline"
+        >
+          Cookie preferences
+        </button>
         <span class="opacity-30">|</span>
         <span class="text-muted-foreground text-xs">
           Copyright &copy; {new Date().getFullYear()}
