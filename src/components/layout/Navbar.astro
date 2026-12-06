@@ -16,8 +16,6 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 <header
   id="navbar"
   transition:persist="navbar"
-  transition:name="navbar"
-  transition:animate="none"
   class="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 transition-[translate] duration-300 ease-in-out lg:top-8"
 >
   {/* Compact at rest; hovering or tabbing into it opens the links up.
@@ -75,11 +73,23 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 <MobileMenu />
 
 <style is:global>
+  /* Named only while a page change runs, so it's drawn above the page's
+     snapshots. An element with a view-transition-name is the backdrop root of
+     its children, so a permanent name would leave the pill's blur nothing to
+     blur. */
+  html:active-view-transition #navbar {
+    view-transition-name: navbar;
+  }
+
   /* The navbar is the same element on both sides of a page change, so show
-     only the live new state: the highlight slides there, and the old snapshot
-     would leave a ghost of it behind. */
+     only the live new state, with no animation of its own: the highlight
+     slides there, and the old snapshot would leave a ghost of it behind. */
   ::view-transition-old(navbar) {
     display: none;
+  }
+  ::view-transition-group(navbar),
+  ::view-transition-new(navbar) {
+    animation: none;
   }
 
   /* Snapshots cover the page during a view transition, so the cursor would
