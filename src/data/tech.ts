@@ -25,6 +25,11 @@ export interface Tech {
   advantages: string[];
   outline: string;
   filled: string;
+  /**
+   * Stroke-only logo drawn as a line when the dialog opens. Defaults to `outline`;
+   * set it when the outline is a filled shape and can't be traced.
+   */
+  line?: string;
   gradient: string;
   border: string;
   /** Accent used inside the expanded dialog (full class strings for Tailwind). */
@@ -57,6 +62,7 @@ export const technologies: Tech[] = [
       'Smooth deploy workflow on Vercel, from preview to production.',
     ],
     outline: '/icons/nextjs-outline.svg',
+    line: '/icons/nextjs-line.svg',
     filled: '/icons/nextjs.svg',
     gradient: 'bg-linear-to-br from-zinc-500/10 to-slate-500/10',
     border: 'hover:border-slate-300',
@@ -87,6 +93,7 @@ export const technologies: Tech[] = [
       'The same skills work across Astro, Next.js and any React-based stack.',
     ],
     outline: '/icons/react-outline.svg',
+    line: '/icons/react-line.svg',
     filled: '/icons/react.svg',
     gradient: 'bg-linear-to-br from-blue-500/10 to-cyan-500/10',
     border: 'hover:border-cyan-600',

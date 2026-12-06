@@ -1,6 +1,20 @@
 ---
 import { technologies as allTechnologies, type Tech } from '@/data/tech';
 
+// The dialog logo is drawn as a line, then colored: that needs the SVG markup
+// inline. Bundled at build time (public/ isn't readable from the server function).
+const icons = import.meta.glob<string>('/public/icons/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+/** Inline SVG for an icon path like /icons/astro.svg, scaled to its box. */
+const inlineIcon = (src: string) =>
+  (icons[`/public${src}`] ?? '').replace(
+    /<svg([^>]*?)\s+width="104"\s+height="42"/,
+    '<svg$1 viewBox="0 0 104 42" width="100%" height="100%" aria-hidden="true"'
+  );
+
 interface Props {
   /** Defaults to the featured technologies (home page). */
   items?: Tech[];
@@ -264,15 +278,20 @@ const isWide = (index: number) =>
 
         <!-- Logo: right (top on mobile) -->
         <div class="order-first flex items-center justify-center md:order-2">
-          <img
+          <!-- Two layers: the outline (drawn on open, hidden at rest) and the colored logo. -->
+          <div
             data-tech-logo
-            src={tech.filled}
-            alt={`${tech.shortName} logo`}
-            loading="lazy"
-            width="104"
-            height="42"
-            class="h-24 w-auto object-contain drop-shadow-[0_0_40px_rgba(255,255,255,0.15)] md:h-40 md:w-full md:scale-150"
-          />
+            role="img"
+            aria-label={`${tech.shortName} logo`}
+            class="relative aspect-[104/42] h-24 drop-shadow-[0_0_40px_rgba(255,255,255,0.15)] md:aspect-auto md:h-40 md:w-full md:scale-150"
+          >
+            <div
+              data-logo-draw
+              class="absolute inset-0 opacity-0"
+              set:html={inlineIcon(tech.line ?? tech.outline)}
+            />
+            <div data-logo-fill class="absolute inset-0" set:html={inlineIcon(tech.filled)} />
+          </div>
         </div>
       </div>
       <!-- Outside the scroll area so it stays in the corner while the content scrolls. -->
@@ -373,6 +392,10 @@ const isWide = (index: number) =>
   // On-screen movement back to the card: ease-in-out family, short tail.
   const EASE_IN_OUT = 'cubic-bezier(0.55, 0, 0.1, 1)';
   const CARD_RADIUS = 8;
+  // Dialog logo: the outline draws in, then the color fades in over it.
+  const LOGO_DRAW = 1500;
+  const LOGO_FILL = 700;
+  const EASE_DRAW = 'cubic-bezier(0.65, 0, 0.35, 1)';
   const DIALOG_RADIUS = 16;
   const STEPS = 24;
 
@@ -464,6 +487,20 @@ const isWide = (index: number) =>
     const shell = dialog.querySelector<HTMLElement>('[data-tech-shell]');
     const glow = dialog.querySelector<HTMLElement>('[data-tech-glow]');
     const logo = dialog.querySelector<HTMLElement>('[data-tech-logo]');
+    const logoDraw = dialog.querySelector<HTMLElement>('[data-logo-draw]');
+    const logoFill = dialog.querySelector<HTMLElement>('[data-logo-fill]');
+    // Normalised length, so every stroke draws with the same dash values.
+    const strokes = Array.from(logoDraw?.querySelectorAll<SVGPathElement>('path') ?? []);
+    strokes.forEach((path) => {
+      path.setAttribute('pathLength', '1');
+      // Some outlines are thin filled shapes (Next.js, React's dot): trace their
+      // edge as a line instead, so they draw like the others.
+      if (!path.hasAttribute('stroke')) {
+        path.setAttribute('stroke', path.getAttribute('fill') ?? '#D9D9DE');
+        path.setAttribute('stroke-width', '0.5');
+        path.setAttribute('fill', 'none');
+      }
+    });
     const groups = Array.from(dialog.querySelectorAll<HTMLElement>('[data-reveal]'));
     // Each group cascades item by item: header lines, then heading + list items.
     const items = groups.flatMap((g) =>
@@ -547,14 +584,34 @@ const isWide = (index: number) =>
         )
       );
 
-      // Logo: comes into focus with a slight turn, alongside the header.
-      logo?.animate(
-        [
-          { offset: 0, opacity: 0, transform: 'scale(1.1) rotate(-8deg)', ...blur(10) },
-          { opacity: 1, transform: 'none', ...blur(0) },
-        ],
-        { duration: 900, delay: CONTENT_START + 40, easing: EASE_OUT, fill: 'backwards' }
-      );
+      // Logo: a line draws its outline, then the color fills in as the line fades.
+      if (logoDraw && logoFill && strokes.length) {
+        const fillAt = LOGO_DRAW * 0.85;
+        strokes.forEach((path, i) =>
+          path.animate(
+            [
+              { strokeDasharray: '1 1', strokeDashoffset: '1' },
+              { strokeDasharray: '1 1', strokeDashoffset: '0' },
+            ],
+            {
+              duration: LOGO_DRAW,
+              delay: CONTENT_START + Math.min(i, 4) * 60,
+              easing: EASE_DRAW,
+              fill: 'backwards',
+            }
+          )
+        );
+        logoDraw.animate(
+          [{ opacity: 1 }, { opacity: 1, offset: fillAt / (fillAt + LOGO_FILL) }, { opacity: 0 }],
+          { duration: fillAt + LOGO_FILL, delay: CONTENT_START, fill: 'backwards' }
+        );
+        logoFill.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: LOGO_FILL,
+          delay: CONTENT_START + fillAt,
+          easing: EASE_OUT,
+          fill: 'backwards',
+        });
+      }
     };
 
     /** Quick, morph-free close for keyboard (Escape) and reduced motion. */
