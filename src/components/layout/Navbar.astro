@@ -110,12 +110,13 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Liquid glass on the navbar and on the page's glass buttons. The navbar's
-  // stays across pages; the page's are set up again after each swap.
+  // Liquid glass on the navbar, the cookie banner and the page's glass
+  // buttons. The persisted ones stay across pages; the page's are set up
+  // again after each swap.
   initLiquidGlass();
   document.addEventListener('astro:after-swap', initLiquidGlass);
   document.addEventListener('astro:before-swap', () =>
-    releaseLiquidGlass((el) => !!el.closest('#navbar'))
+    releaseLiquidGlass((el) => !!el.closest('#navbar, #cookie-consent-banner'))
   );
 
   /**
