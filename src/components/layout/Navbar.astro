@@ -1,6 +1,4 @@
 ---
-import MobileMenu from '@/components/layout/MobileMenu.astro';
-import MobileMenuToggle from '@/components/layout/MobileMenuToggle.astro';
 import { routes, resolveHref, isCurrent } from '@/data/routes';
 
 const { pathname } = Astro.url;
@@ -18,11 +16,13 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   transition:persist="navbar"
   class="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 transition-[translate] duration-300 ease-in-out lg:top-8"
 >
-  {/* Compact at rest; hovering or tabbing into it opens the links up.
-      data-expanded holds it open through a page change (see the script). */}
+  {/* Compact at rest; on desktop, hovering or tabbing into it opens the links
+      up. data-expanded holds it open through a page change (see the script).
+      On smaller screens it shows the icons only, at a fixed size: a tap would
+      leave it hovered. */}
   <div
     id="navbar-pill"
-    class="group/pill pointer-events-auto relative isolate rounded-full border border-white/20 p-1 shadow-xs transition-[padding] duration-300 ease-out hover:p-1.5 has-focus-visible:p-1.5 data-expanded:p-1.5"
+    class="group/pill pointer-events-auto relative isolate rounded-full border border-white/20 p-1 shadow-xs transition-[padding] duration-300 ease-out lg:hover:p-1.5 lg:has-focus-visible:p-1.5 lg:data-expanded:p-1.5"
   >
     {/* The glass sits on its own layer: backdrop-filter on the pill would turn
         it into the containing block of anything fixed inside it. Everywhere it
@@ -35,12 +35,8 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
       class="glass-rim absolute inset-0 -z-10 rounded-full bg-white/10 backdrop-blur-xs data-glass-ready:bg-white/6"
     />
 
-    <div class="lg:hidden">
-      <MobileMenuToggle />
-    </div>
-
-    <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-1 transition-[gap] duration-300 ease-out group-hover/pill:gap-1.5 group-has-focus-visible/pill:gap-1.5 group-data-expanded/pill:gap-1.5">
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1 transition-[gap] duration-300 ease-out lg:group-hover/pill:gap-1.5 lg:group-has-focus-visible/pill:gap-1.5 lg:group-data-expanded/pill:gap-1.5">
         {routes.map(({ name, href, icon: Icon }, i) => {
           const current = isCurrent(href, pathname);
           return (
@@ -49,7 +45,7 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
                 href={resolveHref(href, pathname)}
                 data-route={href}
                 aria-current={current ? 'page' : undefined}
-                class="focus-visible:ring-foreground/60 relative isolate flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm transition-[background-color,padding] duration-300 ease-out group-hover/pill:px-5 group-hover/pill:py-2.5 group-has-focus-visible/pill:px-5 group-has-focus-visible/pill:py-2.5 group-data-expanded/pill:px-5 group-data-expanded/pill:py-2.5 hover:bg-white/5 focus-visible:ring-2 focus-visible:outline-none"
+                class="focus-visible:ring-foreground/60 relative isolate flex items-center gap-2 rounded-full p-3 text-sm transition-[background-color,padding] duration-300 ease-out hover:bg-white/5 focus-visible:ring-2 focus-visible:outline-none lg:px-3.5 lg:py-1.5 lg:group-hover/pill:px-5 lg:group-hover/pill:py-2.5 lg:group-has-focus-visible/pill:px-5 lg:group-has-focus-visible/pill:py-2.5 lg:group-data-expanded/pill:px-5 lg:group-data-expanded/pill:py-2.5"
               >
                 {/* The current-page highlight: one element, moved between links. */}
                 {(current || (!hasCurrent && i === 0)) && (
@@ -60,8 +56,8 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
                     class="absolute inset-0 -z-10 rounded-full bg-white/10"
                   />
                 )}
-                <Icon className="size-4" aria-hidden="true" />
-                {name}
+                <Icon className="size-5 lg:size-4" aria-hidden="true" />
+                <span class="sr-only lg:not-sr-only">{name}</span>
               </a>
             </li>
           );
@@ -70,10 +66,6 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
     </nav>
   </div>
 </header>
-
-{/* Outside the header: it slides on scroll, and a translated parent would
-    trap this fixed overlay inside it. */}
-<MobileMenu />
 
 <style is:global>
   /* Named only while a page change runs, so it's drawn above the page's
@@ -127,7 +119,7 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   );
 
   /**
-   * Point the persisted links (navbar and mobile menu) at the new page, and
+   * Point the persisted navbar links at the new page, and
    * slide the highlight from the previous page's link to the current one.
    */
   function syncLinks() {
