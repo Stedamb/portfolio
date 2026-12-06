@@ -1,28 +1,97 @@
 ---
-import { technologies } from '@/data/tech';
+import { technologies as allTechnologies, type Tech } from '@/data/tech';
+
+interface Props {
+  /** Defaults to the featured technologies (home page). */
+  items?: Tech[];
+  /** The /tech page renders the grid as its main heading. */
+  headingLevel?: 'h1' | 'h2';
+  /** Show the "See all" link to /tech. */
+  seeAll?: boolean;
+  /** Bento: cards of different sizes, each placed by its `bento` classes. */
+  layout?: 'grid' | 'bento';
+  class?: string;
+}
+
+const {
+  items: technologies = allTechnologies
+    .filter((tech) => tech.featured)
+    .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0)),
+  headingLevel: Heading = 'h2',
+  seeAll = true,
+  layout = 'grid',
+  class: className = 'py-20',
+} = Astro.props;
+
+const bento = layout === 'bento';
+
+// Grid: an odd count leaves the last card alone on its row, so it spans both columns.
+const isWide = (index: number) =>
+  !bento && technologies.length % 2 === 1 && index === technologies.length - 1;
 ---
 
-<section id="tech" class="relative overflow-hidden py-20">
+<section id="tech" class:list={['relative overflow-hidden', className]}>
   <!-- Background gradients -->
   <div class="bg-background absolute inset-0">
     <div class="absolute inset-0 bg-[radial-gradient(at_47%_33%,hsl(0,0%,100%)_0,transparent_59%)] opacity-10"></div>
   </div>
 
-  <div class="relative mx-auto max-w-3xl px-4">
-    <h2 class="mb-8 text-center font-serif text-3xl font-normal italic md:text-4xl">Tech I Use</h2>
-    <div class="flex flex-col items-center justify-center gap-4">
-      <div class="grid grid-cols-2 gap-2 rounded-xl border border-white/12.5 bg-black/20 p-2 lg:gap-4 lg:p-4">
-        {technologies.map((tech) => (
-          <div
-            data-tech-card={tech.id}
-            class={`group relative overflow-hidden rounded-lg p-6 backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.98] ${tech.id === 'react' ? 'col-span-2' : ''} ${tech.gradient} has-focus-visible:ring-foreground/60 cursor-pointer border border-white/12.5 bg-white/5 hover:bg-white/10 has-focus-visible:ring-2 ${tech.border} `}
-          >
-            <div class="flex items-center justify-between">
-              <div class="flex flex-col transition-opacity duration-300 lg:group-hover:opacity-100">
-                <h3
+  <div class:list={['relative mx-auto px-4', 'max-w-3xl']}>
+    <Heading class="mb-8 text-center font-serif text-3xl font-normal italic md:text-4xl">
+      Tech I Use
+    </Heading>
+    <div class="tech-grid flex flex-col items-center justify-center gap-4">
+      <div
+        class:list={[
+          'grid grid-cols-2 gap-2 rounded-xl border border-white/12.5 bg-black/20 p-2 lg:gap-4 lg:p-4',
+          // Bento: 2 columns on phones, 3 on desktop, on a fine fixed row unit so every size
+          // keeps its proportions; dense flow fills the gaps left by the bigger cards.
+          bento && 'w-full auto-rows-[2.25rem] grid-flow-dense lg:grid-cols-3',
+        ]}
+      >
+        {/*
+          Bento card: one composition at every size. The card is a size container,
+          so the logo (top right) scales with the card's
+          shorter side, and the text sits at the bottom.
+        */}
+        {technologies.map((tech, index) =>
+          bento ? (
+            <div
+              data-tech-card={tech.id}
+              class:list={[
+                'group @container-[size] relative overflow-hidden rounded-lg border border-white/12.5 bg-white/5 p-5 backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 ease-out hover:bg-white/10 active:scale-[0.98] lg:p-6',
+                'has-focus-visible:ring-foreground/60 cursor-pointer has-focus-visible:ring-2',
+                tech.gradient,
+                tech.border,
+                tech.bento,
+              ]}
+            >
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute top-[7cqmin] right-[7cqmin] size-[40cqmin] lg:size-[50cqmin]"
+              >
+                <img
                   data-card-reveal
-                  class="mb-2 text-xl font-semibold transition-colors duration-300"
-                >
+                  src={tech.outline}
+                  alt=""
+                  loading="lazy"
+                  width="200"
+                  height="200"
+                  class="absolute inset-0 size-full object-cover opacity-0 transition-opacity duration-300 lg:opacity-60 lg:group-hover:opacity-0"
+                />
+                <img
+                  data-card-reveal
+                  src={tech.filled}
+                  alt=""
+                  loading="lazy"
+                  width="200"
+                  height="200"
+                  class="absolute inset-0 size-full object-cover opacity-80 transition-opacity duration-300 lg:opacity-0 lg:group-hover:opacity-100"
+                />
+              </div>
+
+              <div class="relative flex h-full flex-col justify-end">
+                <h3 data-card-reveal class="text-lg font-semibold lg:text-xl">
                   <button
                     type="button"
                     data-tech-open={tech.id}
@@ -33,36 +102,88 @@ import { technologies } from '@/data/tech';
                     <Fragment set:html={tech.name} />
                   </button>
                 </h3>
-                <p data-card-reveal class="text-foreground lg:text-muted-foreground/80 text-sm">
+                <p
+                  data-card-reveal
+                  class="text-foreground/80 lg:text-muted-foreground mt-1 max-w-md text-sm"
+                >
                   {tech.description}
                 </p>
               </div>
-              <div class="-z-10 lg:relative lg:h-[100px] lg:w-[200px] lg:overflow-hidden">
-                <img
-                  data-card-reveal
-                  src={tech.outline}
-                  alt={`${tech.shortName} logo outline`}
-                  title={`${tech.shortName} logo`}
-                  loading="lazy"
-                  width="200"
-                  height="100"
-                  class="absolute inset-0 h-full w-full scale-150 transform object-contain opacity-0 transition-opacity duration-300 lg:opacity-100 lg:group-hover:opacity-0"
-                />
-                <img
-                  data-card-reveal
-                  src={tech.filled}
-                  alt={`${tech.shortName} logo`}
-                  title={`${tech.shortName} logo`}
-                  loading="lazy"
-                  width="200"
-                  height="100"
-                  class="absolute inset-0 h-full w-full scale-150 transform object-contain opacity-10 transition-opacity duration-300 group-hover:opacity-20 lg:opacity-0 lg:group-hover:opacity-100"
-                />
+            </div>
+          ) : (
+            <div
+              data-tech-card={tech.id}
+              class={`group relative overflow-hidden rounded-lg p-6 backdrop-blur-xs transition-[background-color,border-color,transform] duration-200 ease-out active:scale-[0.98] ${isWide(index) ? 'col-span-2' : ''} ${tech.gradient} has-focus-visible:ring-foreground/60 cursor-pointer border border-white/12.5 bg-white/5 hover:bg-white/10 has-focus-visible:ring-2 ${tech.border} `}
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex flex-col transition-opacity duration-300 lg:group-hover:opacity-100">
+                  <h3
+                    data-card-reveal
+                    class="mb-2 text-xl font-semibold transition-colors duration-300"
+                  >
+                    <button
+                      type="button"
+                      data-tech-open={tech.id}
+                      aria-haspopup="dialog"
+                      aria-controls={`tech-dialog-${tech.id}`}
+                      class="cursor-pointer text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+                    >
+                      <Fragment set:html={tech.name} />
+                    </button>
+                  </h3>
+                  <p data-card-reveal class="text-foreground lg:text-muted-foreground/80 text-sm">
+                    {tech.description}
+                  </p>
+                </div>
+                <div class="-z-10 lg:relative lg:h-[100px] lg:w-[200px] lg:overflow-hidden">
+                  <img
+                    data-card-reveal
+                    src={tech.outline}
+                    alt={`${tech.shortName} logo outline`}
+                    title={`${tech.shortName} logo`}
+                    loading="lazy"
+                    width="200"
+                    height="100"
+                    class="absolute inset-0 h-full w-full scale-150 transform object-contain opacity-0 transition-opacity duration-300 lg:opacity-100 lg:group-hover:opacity-0"
+                  />
+                  <img
+                    data-card-reveal
+                    src={tech.filled}
+                    alt={`${tech.shortName} logo`}
+                    title={`${tech.shortName} logo`}
+                    loading="lazy"
+                    width="200"
+                    height="100"
+                    class="absolute inset-0 h-full w-full scale-150 transform object-contain opacity-10 transition-opacity duration-300 group-hover:opacity-20 lg:opacity-0 lg:group-hover:opacity-100"
+                  />
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          )
+        )}
       </div>
+
+      <!-- Appears on hover of the grid (mouse devices); always visible on touch. -->
+      {seeAll && (
+        <a
+          href="/tech"
+          class="see-all group/see text-muted-foreground hover:text-foreground focus-visible:text-foreground inline-flex cursor-pointer items-center gap-1.5 text-sm focus-visible:outline-none"
+        >
+          See all
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="size-3.5 transition-transform duration-200 ease-out group-hover/see:translate-x-0.5"
+          >
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </a>
+      )}
     </div>
   </div>
 
@@ -201,6 +322,36 @@ import { technologies } from '@/data/tech';
   }
   [data-tech-shell] {
     transform-origin: top left;
+  }
+
+  /* "See all": on mouse devices it waits for the grid to be hovered, then drops in
+     from slightly above. Leaving is quicker than arriving. Touch keeps it visible. */
+  .see-all {
+    transition:
+      color 200ms ease,
+      opacity 150ms ease-in,
+      translate 150ms ease-in;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .see-all {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+    .tech-grid:hover .see-all,
+    .tech-grid:has(.see-all:focus-visible) .see-all {
+      opacity: 1;
+      translate: 0 0;
+      transition:
+        color 200ms ease,
+        opacity 250ms cubic-bezier(0.23, 1, 0.32, 1),
+        translate 250ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+  }
+  /* Reduced motion: fade only, no drop. */
+  @media (prefers-reduced-motion: reduce) {
+    .see-all {
+      translate: none !important;
+    }
   }
 </style>
 
