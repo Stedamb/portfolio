@@ -9,14 +9,13 @@ const { pathname } = Astro.url;
 const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 ---
 
-{/* A floating pill, centered at the top. The full-width wrapper (not the pill)
-    is what slides away on scroll, so the pill needs no transform to center.
-    It persists across pages: the same element stays hovered and expanded, and
-    the script below updates its links after each navigation. */}
+{/* A floating pill, centered at the top, always in view. It persists across
+    pages: the same element stays hovered and expanded, and the script below
+    updates its links after each navigation. */}
 <header
   id="navbar"
   transition:persist="navbar"
-  class="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 transition-[translate] duration-300 ease-in-out lg:top-8"
+  class="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 lg:top-8"
 >
   {/* Compact at rest; hovering or tabbing into it opens the links up.
       data-expanded holds it open through a page change (see the script). */}
@@ -71,8 +70,8 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   </div>
 </header>
 
-{/* Outside the header: it slides on scroll, and a translated parent would
-    trap this fixed overlay inside it. */}
+{/* Outside the header, so the overlay sits below the toggle (z-50 over z-40)
+    instead of inside the pill. */}
 <MobileMenu />
 
 <style is:global>
@@ -219,34 +218,6 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
       armRelease();
       keepPointer = false;
       applyPointer();
-    });
-  });
-
-  // The navbar outlives each page, but the scroll listener is set up per page
-  // and removed before the next swap instead of piling up.
-  let scrollListener: AbortController | undefined;
-  document.addEventListener('astro:before-swap', () => scrollListener?.abort());
-
-  document.addEventListener('astro:page-load', () => {
-    scrollListener?.abort();
-    scrollListener = new AbortController();
-    const navbar = document.getElementById('navbar');
-    // A new page starts at the top: bring the bar back if the last one hid it.
-    navbar?.classList.remove('-translate-y-[calc(100%+2rem)]');
-    let lastScroll = window.scrollY;
-
-    // Always visible near the top; further down it hides while scrolling
-    // down and comes back as soon as the user scrolls up.
-    const handleScroll = () => {
-      const currentScroll = window.scrollY;
-      const hide = currentScroll > 120 && currentScroll > lastScroll;
-      navbar?.classList.toggle('-translate-y-[calc(100%+2rem)]', hide);
-      lastScroll = currentScroll;
-    };
-
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-      signal: scrollListener.signal,
     });
   });
 </script>
