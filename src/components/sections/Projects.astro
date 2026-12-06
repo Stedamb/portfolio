@@ -47,7 +47,7 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
   </div>
 
   <div class:list={['relative mx-auto px-4', layout.stage]}>
-    <Heading class="mb-12 text-center font-serif text-3xl font-normal italic md:text-4xl">
+    <Heading class="mb-8 text-center font-serif text-3xl font-normal italic md:text-4xl">
       Featured Projects
     </Heading>
     <div class:list={['grid grid-cols-1 gap-4', layout.grid]}>
@@ -119,8 +119,8 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
       ))}
     </div>
     {shown.length < projects.length && (
-      <div class="mt-12 flex justify-center">
-        <ListingLink href="/projects">All {projects.length} projects</ListingLink>
+      <div class="mt-8 flex justify-center">
+        <ListingLink href="/projects">All projects</ListingLink>
       </div>
     )}
   </div>
