@@ -34,6 +34,15 @@
       if (!el) return;
       el.classList.remove('hidden');
       el.classList.add('cookie-enter');
+      // Gone once played, so a page change (which moves the persisted banner)
+      // doesn't replay it.
+      el.addEventListener(
+        'animationend',
+        function () {
+          el.classList.remove('cookie-enter');
+        },
+        { once: true }
+      );
     }
 
     function answer() {

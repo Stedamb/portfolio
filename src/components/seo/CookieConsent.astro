@@ -43,7 +43,8 @@ const categories = [
 </script>
 
 <style is:global>
-  /* Slide only, no fade: the banner is painted (and counted) from its first frame. */
+  /* Slide only, no fade. It starts 0.2s in, with the navbar's and the sound
+     button's entrances (src/components/layout/Navbar.astro, Hero.astro). */
   @keyframes cookie-slide-up {
     from {
       transform: translateY(calc(100% + 1rem));
@@ -63,7 +64,7 @@ const categories = [
     }
   }
   .cookie-enter {
-    animation: cookie-slide-up 0.4s ease-out;
+    animation: cookie-slide-up 0.4s ease-out 0.2s both;
   }
   .cookie-exit {
     animation: cookie-slide-down 0.4s ease-in forwards;
@@ -102,6 +103,7 @@ const categories = [
     .cookie-preferences[open],
     .cookie-preferences[open]::backdrop {
       animation-duration: 1ms;
+      animation-delay: 0s;
     }
   }
 </style>

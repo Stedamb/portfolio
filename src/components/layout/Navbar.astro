@@ -22,7 +22,7 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
       leave it hovered. */}
   <div
     id="navbar-pill"
-    class="group/pill pointer-events-auto relative isolate rounded-full border border-white/20 p-1 shadow-xs transition-[padding] duration-300 ease-out lg:hover:p-1.5 lg:has-focus-visible:p-1.5 lg:data-expanded:p-1.5"
+    class="navbar-enter group/pill pointer-events-auto relative isolate rounded-full border border-white/20 p-1 shadow-xs transition-[padding] duration-300 ease-out lg:hover:p-1.5 lg:has-focus-visible:p-1.5 lg:data-expanded:p-1.5"
   >
     {/* The glass sits on its own layer: backdrop-filter on the pill would turn
         it into the containing block of anything fixed inside it. Everywhere it
@@ -68,6 +68,20 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 </header>
 
 <style is:global>
+  /* On arrival the pill slides down from above the screen, as the cookie
+     banner slides up from below. The class goes once it has played, so a page
+     change (which moves the persisted pill) doesn't replay it. */
+  @keyframes navbar-slide-down {
+    from {
+      transform: translateY(calc(-100% - 2rem));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar-enter {
+      animation: navbar-slide-down 0.4s ease-out 0.2s both;
+    }
+  }
+
   /* Named only while a page change runs, so it's drawn above the page's
      snapshots. An element with a view-transition-name is the backdrop root of
      its children, so a permanent name would leave the glass nothing to blur. */
@@ -114,6 +128,12 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   // buttons. The persisted ones stay across pages; the page's are set up
   // again after each swap.
   initLiquidGlass();
+
+  const pill = document.getElementById('navbar-pill');
+  pill?.addEventListener('animationend', () => pill.classList.remove('navbar-enter'), {
+    once: true,
+  });
+  if (pill && !pill.getAnimations().length) pill.classList.remove('navbar-enter');
   document.addEventListener('astro:after-swap', initLiquidGlass);
   document.addEventListener('astro:before-swap', () =>
     releaseLiquidGlass((el) => !!el.closest('#navbar, #cookie-consent-banner, #cookie-preferences'))
