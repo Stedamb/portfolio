@@ -3,7 +3,10 @@ import Button from '@/components/ui/button.astro';
 import { socialLinks } from '@/data/site';
 ---
 
-<div class="mx-auto grid w-fit grid-cols-3 gap-4 pt-4">
+{/* Bigger icons and tighter gaps keep the row as wide as before (3 × 2.5rem +
+    2 × 0.625rem = 3 × 2.25rem + 2 × 1rem), so the CV button keeps its width; the
+    same gap separates the row from it. */}
+<div class="mx-auto grid w-fit grid-cols-3 gap-2.5 pt-4">
   <Button
     href={socialLinks.github}
     target="_blank"
@@ -11,6 +14,7 @@ import { socialLinks } from '@/data/site';
     aria-label="Visit my GitHub profile"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.3s"
   >
     <svg class="h-6 w-6" aria-hidden="true">
@@ -25,6 +29,7 @@ import { socialLinks } from '@/data/site';
     aria-label="Visit my LinkedIn profile"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.4s"
   >
     <svg class="h-6 w-6" aria-hidden="true">
@@ -37,6 +42,7 @@ import { socialLinks } from '@/data/site';
     aria-label="Send me an email"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.5s"
   >
     <svg class="h-6 w-6" aria-hidden="true">
