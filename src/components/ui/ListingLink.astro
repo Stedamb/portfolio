@@ -1,5 +1,4 @@
 ---
-import Button from '@/components/ui/button.astro';
 import { cn } from '@/lib/utils';
 
 interface Props {
@@ -11,8 +10,14 @@ interface Props {
 const { href, class: className } = Astro.props;
 ---
 
-{/* The way from a home section to its full page: a glass pill as tall as the
-    hero's CV button. */}
-<Button href={href} variant="outline" size="fluid" class={cn('h-9 w-auto px-8', className)}>
+{/* The way from a home section to its full page: a pill as tall as the hero's
+    CV button, with the background and border of the tech grid's container. */}
+<a
+  href={href}
+  class={cn(
+    'focus-visible:ring-ring inline-flex h-9 items-center justify-center rounded-full border border-white/12.5 bg-black/20 px-8 whitespace-nowrap transition-colors duration-200 hover:border-white/25 hover:bg-black/30 focus-visible:ring-1 focus-visible:outline-hidden active:scale-[.97]',
+    className
+  )}
+>
   <slot />
-</Button>
+</a>
