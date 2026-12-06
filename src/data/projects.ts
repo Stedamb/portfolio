@@ -122,8 +122,8 @@ export const projects: Project[] = [
     description:
       'Website for a tattoo studio in Rimini: artists, gallery and merch, with content the studio edits itself in Sanity. Built with Astro.',
     image: animanoire,
-    color: 'pink',
-    border: 'hover:border-pink-600',
+    color: 'green',
+    border: 'hover:border-teal-600',
     github: 'https://github.com/Stedamb/animanoire',
     demo: 'https://anima-noire.vercel.app',
     year: '2024–2026',
@@ -158,8 +158,8 @@ export const projects: Project[] = [
     description:
       'Website for a barber shop in Rimini: prices, opening hours, gallery and a one-tap call button. Built with Astro.',
     image: daleninbarbershop,
-    color: 'green',
-    border: 'hover:border-teal-600',
+    color: 'pink',
+    border: 'hover:border-pink-600',
     github: 'https://github.com/Stedamb/DaLeninBarberShop',
     demo: 'https://www.daleninbarbershop.it',
     year: '2022',
@@ -257,7 +257,5 @@ export const projects: Project[] = [
       'Live, with a landing page in three languages, the dashboard and the simulated demo. It began in 2023 as a landing page for the hardware and gained the live dashboard, the Edge Function and the firmware in 2026. Not there yet: notifications and more than one owner.',
   },
 ];
-
-export const getProject = (slug: string) => projects.find((project) => project.slug === slug);
 
 export default projects;

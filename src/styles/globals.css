@@ -6,13 +6,11 @@
 
 @import 'tailwindcss';
 
-@plugin 'tailwindcss-animate';
-
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: Geist, sans-serif;
-  --font-serif: Roboto Serif, serif;
+  --font-sans: Geist, 'Geist Fallback', sans-serif;
+  --font-serif: 'Roboto Serif', 'Roboto Serif Fallback', serif;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);

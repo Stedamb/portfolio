@@ -8,6 +8,19 @@ import { site } from '@/data/site';
 <Layout
   title={`Tech I Use - ${site.name}`}
   description="The frameworks, languages and tools I build with, how I use them in real projects and why I pick them."
+  breadcrumbs={[{ name: 'Tech', href: '/tech' }]}
+  schema={[
+    {
+      '@type': 'ItemList',
+      name: 'Tech I use',
+      numberOfItems: technologies.length,
+      itemListElement: technologies.map((tech, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item: { '@type': 'Thing', name: tech.shortName, description: tech.description },
+      })),
+    },
+  ]}
 >
   <Tech
     items={technologies}

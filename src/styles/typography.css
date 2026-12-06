@@ -22,8 +22,41 @@
   font-display: swap;
 }
 
+/* Local fallbacks sized to the web fonts' metrics (measured with canvas
+   measureText against Arial and Times New Roman Italic): until a web font
+   arrives, text takes the same room, so the swap moves nothing (no CLS). */
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial'), local('ArialMT');
+  font-weight: 400;
+  size-adjust: 101.84%;
+  ascent-override: 99.18%;
+  descent-override: 28.48%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Geist Fallback';
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  font-weight: 600;
+  size-adjust: 98.98%;
+  ascent-override: 102.04%;
+  descent-override: 29.3%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Roboto Serif Fallback';
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  font-style: italic;
+  size-adjust: 122.94%;
+  ascent-override: 75.65%;
+  descent-override: 19.52%;
+  line-gap-override: 0%;
+}
+
 body {
-  font-family: 'Geist', sans-serif;
+  font-family: 'Geist', 'Geist Fallback', sans-serif;
   font-weight: 400;
 }
 

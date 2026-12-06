@@ -7,10 +7,16 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
 
 <div class="lazyload shaded relative h-svh">
   <div class="hero-video-wrapper absolute inset-0 overflow-hidden">
+    {/* Decorative and silent (the sound is a separate, opt-in track);
+        playsinline lets iOS autoplay it in place. */}
     <video
       autoplay
       loop
       muted
+      playsinline
+      disablepictureinpicture
+      aria-hidden="true"
+      tabindex="-1"
       poster="/assets/video_poster.avif"
       class="hero-video h-full w-full object-cover"
     >

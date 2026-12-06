@@ -39,6 +39,8 @@ const {
 } = Astro.props;
 
 const bento = layout === 'bento';
+// Card titles sit one level below the section heading.
+const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
 
 // Grid: an odd count leaves the last card alone on its row, so it spans both columns.
 const isWide = (index: number) =>
@@ -106,7 +108,7 @@ const isWide = (index: number) =>
               </div>
 
               <div class="relative flex h-full flex-col justify-end">
-                <h3 data-card-reveal class="text-lg font-semibold lg:text-xl">
+                <CardHeading data-card-reveal class="text-lg font-semibold lg:text-xl">
                   <button
                     type="button"
                     data-tech-open={tech.id}
@@ -116,7 +118,7 @@ const isWide = (index: number) =>
                   >
                     <Fragment set:html={tech.name} />
                   </button>
-                </h3>
+                </CardHeading>
                 <p
                   data-card-reveal
                   class="text-foreground/80 lg:text-muted-foreground mt-1 max-w-md text-sm"
@@ -132,7 +134,7 @@ const isWide = (index: number) =>
             >
               <div class="flex items-center justify-between">
                 <div class="flex flex-col transition-opacity duration-300 lg:group-hover:opacity-100">
-                  <h3
+                  <CardHeading
                     data-card-reveal
                     class="mb-2 text-xl font-semibold transition-colors duration-300"
                   >
@@ -145,7 +147,7 @@ const isWide = (index: number) =>
                     >
                       <Fragment set:html={tech.name} />
                     </button>
-                  </h3>
+                  </CardHeading>
                   <p data-card-reveal class="text-foreground lg:text-muted-foreground/80 text-sm">
                     {tech.description}
                   </p>
@@ -212,14 +214,14 @@ const isWide = (index: number) =>
             <p class={`mb-1 text-xs font-medium tracking-widest uppercase ${tech.accent.eyebrow}`}>
               Tech I Use
             </p>
-            <h3 id={`tech-dialog-${tech.id}-title`} class="font-serif text-3xl italic">
+            <h2 id={`tech-dialog-${tech.id}-title`} class="font-serif text-3xl italic">
               {tech.shortName}
-            </h3>
+            </h2>
             <p class="text-muted-foreground mt-2 text-sm leading-relaxed">{tech.what}</p>
           </header>
 
           <div data-reveal="1">
-            <h4 class="mb-2 text-base font-semibold">How I used it</h4>
+            <h3 class="mb-2 text-base font-semibold">How I used it</h3>
             <ul class="flex flex-col gap-2">
               {tech.usage.map((item) => (
                 <li class="flex gap-3 text-sm leading-relaxed">
@@ -234,7 +236,7 @@ const isWide = (index: number) =>
           </div>
 
           <div data-reveal="2">
-            <h4 class="mb-2 text-base font-semibold">Why it helps</h4>
+            <h3 class="mb-2 text-base font-semibold">Why it helps</h3>
             <ul class="flex flex-col gap-1.5">
               {tech.advantages.map((item) => (
                 <li class="flex gap-3 text-sm leading-relaxed">
@@ -455,7 +457,7 @@ const isWide = (index: number) =>
     const groups = Array.from(dialog.querySelectorAll<HTMLElement>('[data-reveal]'));
     // Each group cascades item by item: header lines, then heading + list items.
     const items = groups.flatMap((g) =>
-      Array.from(g.querySelectorAll<HTMLElement>(':scope > p, :scope > h3, :scope > h4, li'))
+      Array.from(g.querySelectorAll<HTMLElement>(':scope > p, :scope > h2, :scope > h3, li'))
     );
     const delays = staggerDelays(items.length);
     const fades = Array.from(dialog.querySelectorAll<HTMLElement>('[data-reveal-fade]'));

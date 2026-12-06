@@ -17,40 +17,34 @@
 - [LinkedIn](https://www.linkedin.com/in/ste-damb/)
 - [Email](mailto:stedamb@gmail.com)
 
-## Projects
+## Case studies
+
+Each case study covers the problem, the decisions behind the build and where the project stands now.
 
 - **Big Bench App**: map, passport and guestbook for the 450+ Big Benches across Italy and Europe. React, Vite, Supabase, Leaflet, Capacitor.
   - Case study: [stedamb.dev/projects/big-bench-app](https://www.stedamb.dev/projects/big-bench-app)
-  - Live: [big-bench-app.vercel.app](https://big-bench-app.vercel.app)
-  - Source: [github.com/Stedamb/big-bench-app](https://github.com/Stedamb/big-bench-app)
-- **Portfolio**: this site, with a serverless contact form. Astro, React, Tailwind CSS, Resend.
-  - Live: [stedamb.dev](https://www.stedamb.dev)
-  - Source: [github.com/Stedamb/portfolio](https://github.com/Stedamb/portfolio)
-- **AnimaNoire**: website for a tattoo studio in Rimini, with content managed in a CMS. Astro, Sanity.
-  - Case study: [stedamb.dev/projects/anima-noire](https://www.stedamb.dev/projects/anima-noire)
-  - Live: [anima-noire.vercel.app](https://anima-noire.vercel.app)
-  - Source: [github.com/Stedamb/animanoire](https://github.com/Stedamb/animanoire)
-- **Videomaker Portfolio**: video-focused portfolio and travel journal. Astro, React islands, View Transitions.
-  - Case study: [stedamb.dev/projects/video-portfolio](https://www.stedamb.dev/projects/video-portfolio)
-  - Live: [videomaker-psi.vercel.app](https://videomaker-psi.vercel.app)
-  - Source: [github.com/Stedamb/videomaker-portfolio](https://github.com/Stedamb/videomaker-portfolio)
-- **Brut-folio**: photography portfolio with Payload CMS, live preview and a WebGL ASCII hero. Astro, Payload, Next.js, Postgres.
+  - Live: [big-bench-app.vercel.app](https://big-bench-app.vercel.app) · Source: [github.com/Stedamb/big-bench-app](https://github.com/Stedamb/big-bench-app)
+- **Brut-folio**: photography portfolio on Payload CMS with live preview, scheduled publishing, an MCP endpoint and a WebGL ASCII hero. Astro, Payload, Next.js, Postgres.
   - Case study: [stedamb.dev/projects/brut-folio](https://www.stedamb.dev/projects/brut-folio)
-  - CMS admin: [minimal-portfolio-cms.vercel.app/admin](https://minimal-portfolio-cms.vercel.app/admin)
-  - Live: [brut-folio.vercel.app](https://brut-folio.vercel.app)
-  - Source: [github.com/Stedamb/brut-folio](https://github.com/Stedamb/brut-folio)
+  - Live: [brut-folio.vercel.app](https://brut-folio.vercel.app) · Source: [github.com/Stedamb/brut-folio](https://github.com/Stedamb/brut-folio)
+- **AnimaNoire** (client): website for a tattoo studio in Rimini, with content the studio edits in Sanity. Astro, React, Sanity.
+  - Case study: [stedamb.dev/projects/anima-noire](https://www.stedamb.dev/projects/anima-noire)
+  - Live: [anima-noire.vercel.app](https://anima-noire.vercel.app) · Source: [github.com/Stedamb/animanoire](https://github.com/Stedamb/animanoire)
+- **Da Lenin Barber Shop** (client): website for a barber shop in Rimini, with a one-tap call button. Astro, React.
+  - Case study: [stedamb.dev/projects/da-lenin-barber-shop](https://www.stedamb.dev/projects/da-lenin-barber-shop)
+  - Live: [daleninbarbershop.it](https://www.daleninbarbershop.it)
+- **Video Portfolio**: video journal of travels and videomaking, with View Transitions that morph each video into its page. Astro, React islands.
+  - Case study: [stedamb.dev/projects/video-portfolio](https://www.stedamb.dev/projects/video-portfolio)
+  - Live: [video-journal.vercel.app](https://video-journal.vercel.app) · Source: [github.com/Stedamb/videomaker-portfolio](https://github.com/Stedamb/videomaker-portfolio)
 - **SmartPlants**: DIY plant care with an ESP8266 that waters the plant and reports to a live dashboard. ESP8266 firmware, React, Supabase.
   - Case study: [stedamb.dev/projects/smartplants](https://www.stedamb.dev/projects/smartplants)
-  - Live: [smart-plants.vercel.app](https://smart-plants.vercel.app)
-  - Source: [github.com/Stedamb/smartplants](https://github.com/Stedamb/smartplants)
-- **Journal**: personal journal of short essays, written in Markdown. Astro, Tailwind CSS.
-  - Live: [personal-journal-chi.vercel.app](https://personal-journal-chi.vercel.app)
-  - Source: [github.com/Stedamb/journal](https://github.com/Stedamb/journal)
+  - Live: [smart-plants.vercel.app](https://smart-plants.vercel.app) · Source: [github.com/Stedamb/smartplants](https://github.com/Stedamb/smartplants)
 
-## Client work
+## Other work
 
-- **LuxCoin**: showcase of an ancient coin collection. Next.js, Sanity. [luxcoin.it](https://www.luxcoin.it)
-- **Da Lenin Barber Shop**: website for a local barber shop. Astro. [daleninbarbershop.it](https://www.daleninbarbershop.it)
+- **Portfolio**: this site. Astro, React, Tailwind CSS, Resend. Source: [github.com/Stedamb/portfolio](https://github.com/Stedamb/portfolio)
+- **Journal**: personal journal of short essays, written in Markdown. Astro, Tailwind CSS. [personal-journal-chi.vercel.app](https://personal-journal-chi.vercel.app)
+- **LuxCoin** (client): showcase of an ancient coin collection. Next.js, Sanity. [luxcoin.it](https://www.luxcoin.it)
 
 ## Tech stack
 
@@ -58,6 +52,8 @@ TypeScript, Astro, React, Next.js, Tailwind CSS, Motion, Supabase, Sanity, Node.
 
 ## Pages
 
-- [Home](https://www.stedamb.dev)
+- [Home](https://www.stedamb.dev): who I am, featured tech and projects, contact form
+- [Tech](https://www.stedamb.dev/tech): the full stack I work with, and how I use each tool
+- [Projects](https://www.stedamb.dev/projects): all case studies
 - [Privacy Policy](https://www.stedamb.dev/privacy-policy)
 - [Cookie Policy](https://www.stedamb.dev/cookie-policy)

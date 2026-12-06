@@ -3,20 +3,47 @@ import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
 import { Image } from 'astro:assets';
 import Layout from '@/layouts/Layout.astro';
 import Button from '@/components/ui/button.astro';
-import { getProject, projects } from '@/data/projects';
+import { projects, type Project } from '@/data/projects';
 import { site } from '@/data/site';
 
-const project = getProject(Astro.params.slug ?? '');
-if (!project) return Astro.rewrite('/404');
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
 
 // The next case study, wrapping around, so every page ends with somewhere to go.
 const next = projects[(projects.indexOf(project) + 1) % projects.length];
 const demoHost = new URL(project.demo).host.replace(/^www\./, '');
+const pageURL = new URL(`/projects/${project.slug}`, site.url).href;
 ---
 
 <Layout
   title={`${project.title}: case study - ${site.name}`}
   description={project.description}
+  type="article"
+  image={`/og/${project.slug}.jpg`}
+  imageAlt={`${project.title}, home page`}
+  breadcrumbs={[
+    { name: 'Projects', href: '/projects' },
+    { name: project.title, href: `/projects/${project.slug}` },
+  ]}
+  schema={[
+    {
+      '@type': 'CreativeWork',
+      '@id': `${pageURL}#project`,
+      name: project.title,
+      description: project.description,
+      url: project.demo,
+      image: new URL(`/og/${project.slug}.jpg`, site.url).href,
+      dateCreated: project.year.slice(0, 4),
+      genre: project.kind,
+      keywords: project.stack.join(', '),
+      author: { '@id': `${site.url}/#person` },
+      sameAs: project.github,
+      subjectOf: { '@id': `${pageURL}#webpage` },
+    },
+  ]}
 >
   <article class="relative overflow-hidden pt-32 pb-24">
     <!-- Background gradients -->
@@ -34,13 +61,17 @@ const demoHost = new URL(project.demo).host.replace(/^www\./, '');
       </a>
 
       <header class="mt-8">
-        <p class="text-muted-foreground text-sm">{project.kind} · {project.year}</p>
+        <p class="text-muted-foreground text-sm">
+          {project.kind} · {project.year}
+        </p>
         <h1 class="mt-2 font-serif text-4xl font-normal italic md:text-5xl">{project.title}</h1>
         <p class="text-foreground/80 mt-4 text-lg">{project.description}</p>
 
         <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
           {project.stack.map((tech) => (
-            <li class="rounded-full border border-white/12.5 bg-white/5 px-3 py-1 text-xs">{tech}</li>
+            <li class="rounded-full border border-white/12.5 bg-white/5 px-3 py-1 text-xs">
+              {tech}
+            </li>
           ))}
         </ul>
 
@@ -85,12 +116,16 @@ const demoHost = new URL(project.demo).host.replace(/^www\./, '');
       </figure>
 
       <section class="mt-16" aria-labelledby="challenge">
-        <h2 id="challenge" class="font-serif text-2xl font-normal italic md:text-3xl">The challenge</h2>
+        <h2 id="challenge" class="font-serif text-2xl font-normal italic md:text-3xl">
+          The challenge
+        </h2>
         <p class="text-foreground/80 mt-4 leading-relaxed">{project.challenge}</p>
       </section>
 
       <section class="mt-16" aria-labelledby="approach">
-        <h2 id="approach" class="font-serif text-2xl font-normal italic md:text-3xl">How I built it</h2>
+        <h2 id="approach" class="font-serif text-2xl font-normal italic md:text-3xl">
+          How I built it
+        </h2>
         <ol class="mt-6 grid gap-4">
           {project.approach.map((point, index) => (
             <li class="rounded-lg border border-white/12.5 bg-white/5 p-5 lg:p-6">
@@ -107,7 +142,9 @@ const demoHost = new URL(project.demo).host.replace(/^www\./, '');
       </section>
 
       <section class="mt-16" aria-labelledby="outcome">
-        <h2 id="outcome" class="font-serif text-2xl font-normal italic md:text-3xl">Where it stands</h2>
+        <h2 id="outcome" class="font-serif text-2xl font-normal italic md:text-3xl">
+          Where it stands
+        </h2>
         <p class="text-foreground/80 mt-4 leading-relaxed">{project.outcome}</p>
       </section>
 

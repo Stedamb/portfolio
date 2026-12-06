@@ -10,19 +10,16 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://www.stedamb.dev',
   trailingSlash: 'never',
-  output: 'server',
+  // Every page is prerendered and served from the CDN; only the contact API
+  // runs on request (prerender = false in src/pages/api/contact.ts).
   adapter: vercel({ imageService: true }),
 
-  integrations: [
-    react(),
-    sitemap({
-      // Case studies are rendered on request, so the sitemap can't find them on
-      // its own: keep in step with the slugs in src/data/projects.ts.
-      customPages: ['big-bench-app', 'da-lenin-barber-shop', 'video-portfolio'].map(
-        (slug) => `https://www.stedamb.dev/projects/${slug}`
-      ),
-    }),
-  ],
+  // The old sitemap URL, still linked from outside.
+  redirects: {
+    '/sitemap.xml': '/sitemap-index.xml',
+  },
+
+  integrations: [react(), sitemap()],
 
   // One small stylesheet: inline it so first paint doesn't wait on a CSS request.
   build: {

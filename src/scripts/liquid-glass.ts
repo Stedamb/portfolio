@@ -12,7 +12,8 @@
  */
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-export const liquidGlassSupported = typeof navigator !== 'undefined' && 'userAgentData' in navigator;
+export const liquidGlassSupported =
+  typeof navigator !== 'undefined' && 'userAgentData' in navigator;
 
 let nextId = 0;
 const filters = new WeakMap<Element, SVGFilterElement>();
@@ -68,7 +69,11 @@ const resizes =
           const w = Math.round(entry.borderBoxSize[0].inlineSize);
           const h = Math.round(entry.borderBoxSize[0].blockSize);
           if (!w || !h) continue;
-          const radius = Math.min(parseFloat(getComputedStyle(entry.target).borderRadius) || 0, w / 2, h / 2);
+          const radius = Math.min(
+            parseFloat(getComputedStyle(entry.target).borderRadius) || 0,
+            w / 2,
+            h / 2
+          );
           // Small buttons get a thinner, gentler rim than the navbar.
           const rim = Math.min(10, h / 3);
           const scale = -Math.min(28, h * 0.5);
