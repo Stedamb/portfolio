@@ -11,10 +11,30 @@ interface Props {
   class?: string;
   /** Show only the first n projects, with a link to the full list. */
   limit?: number;
+  /** Cards per row on large screens. Three use a wider stage. */
+  columns?: 2 | 3;
 }
 
-const { headingLevel: Heading = 'h2', class: className = 'py-20', limit } = Astro.props;
+const {
+  headingLevel: Heading = 'h2',
+  class: className = 'py-20',
+  limit,
+  columns = 2,
+} = Astro.props;
 const shown = limit ? projects.slice(0, limit) : projects;
+
+const layout = {
+  2: {
+    stage: 'max-w-4xl',
+    grid: 'md:grid-cols-2',
+    sizes: '(min-width: 896px) 27rem, (min-width: 768px) 50vw, 100vw',
+  },
+  3: {
+    stage: 'max-w-6xl',
+    grid: 'md:grid-cols-2 lg:grid-cols-3',
+    sizes: '(min-width: 1152px) 22rem, (min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw',
+  },
+}[columns];
 // Card titles sit one level below the section heading.
 const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
 ---
@@ -25,11 +45,11 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
     <div class="absolute inset-0 bg-[radial-gradient(at_47%_33%,hsl(0,0%,100%)_0,transparent_59%)] opacity-10"></div>
   </div>
 
-  <div class="relative mx-auto max-w-4xl px-4">
+  <div class:list={['relative mx-auto px-4', layout.stage]}>
     <Heading class="mb-12 text-center font-serif text-3xl font-normal italic md:text-4xl">
       Featured Projects
     </Heading>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+    <div class:list={['grid grid-cols-1 gap-4', layout.grid]}>
       {shown.map((project) => (
         <Card
           color={project.color}
@@ -43,7 +63,7 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
               width={800}
               height={450}
               widths={[480, 800, 1200]}
-              sizes="(min-width: 896px) 27rem, (min-width: 768px) 50vw, 100vw"
+              sizes={layout.sizes}
               quality={75}
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
