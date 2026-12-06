@@ -40,10 +40,7 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
         />
       </h2>
       <AnimatedButtons />
-      {/* A hint, so it bounces a few times and rests: an endless animation keeps
-          the whole screen (video and glass included) recompositing every frame.
-          Half a cycle more ends on the keyframes' midpoint, the arrow at rest. */}
-      <div class="hover:text-primary absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-white transition-colors [animation-iteration-count:3.5]">
+      <div class="hover:text-primary absolute bottom-8 left-1/2 -translate-x-1/2 text-white transition-colors">
         <a href="#tech" class="scroll-to-link" aria-label="Scroll to About section">
           <ArrowDown size={24} />
         </a>
