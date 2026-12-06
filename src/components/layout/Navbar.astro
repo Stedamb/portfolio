@@ -26,37 +26,14 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   >
     {/* The glass sits on its own layer: backdrop-filter on the pill would turn
         it into the containing block of anything fixed inside it. Everywhere it
-        blurs like the outline buttons (the CV button); where SVG backdrop
-        filters work it also bends the page at its rim (.nav-glass below). */}
+        blurs like the outline buttons (the CV button); where the browser can,
+        it's liquid glass and also bends the page at its rim
+        (src/scripts/liquid-glass.ts). */}
     <span
       aria-hidden="true"
-      class="nav-glass absolute inset-0 -z-10 rounded-full bg-white/10 backdrop-blur-xs"
+      data-glass="nav"
+      class="glass-rim absolute inset-0 -z-10 rounded-full bg-white/10 backdrop-blur-xs data-glass-ready:bg-white/6"
     />
-    {/* The lens. The script sizes it, and its displacement map, to the pill. */}
-    <svg aria-hidden="true" class="absolute size-0">
-      <filter
-        id="nav-glass-filter"
-        x="0"
-        y="0"
-        filterUnits="userSpaceOnUse"
-        primitiveUnits="userSpaceOnUse"
-        color-interpolation-filters="sRGB"
-      >
-        <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur" />
-        <feImage x="0" y="0" preserveAspectRatio="none" result="map" />
-        {/* Negative: each rim pixel shows the page from further inside, the
-            way the curved edge of a lens pulls the view inward. */}
-        <feDisplacementMap
-          in="blur"
-          in2="map"
-          scale="-28"
-          xChannelSelector="R"
-          yChannelSelector="G"
-          result="bent"
-        />
-        <feColorMatrix in="bent" type="saturate" values="1.6" />
-      </filter>
-    </svg>
 
     <div class="lg:hidden">
       <MobileMenuToggle />
@@ -101,15 +78,14 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 <style is:global>
   /* Named only while a page change runs, so it's drawn above the page's
      snapshots. An element with a view-transition-name is the backdrop root of
-     its children, so a permanent name would leave the pill's blur nothing to
-     blur. */
-  html:active-view-transition #navbar {
+     its children, so a permanent name would leave the glass nothing to blur. */
+  html:active-view-transition #navbar-pill {
     view-transition-name: navbar;
   }
 
-  /* The navbar is the same element on both sides of a page change, so show
-     only the live new state, with no animation of its own: the highlight
-     slides there, and the old snapshot would leave a ghost of it behind. */
+  /* The pill is the same element on both sides of a page change, so show only
+     the live new state, with no animation of its own: the highlight slides
+     there, and the old snapshot would leave a ghost of it behind. */
   ::view-transition-old(navbar) {
     display: none;
   }
@@ -117,19 +93,15 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
   ::view-transition-new(navbar) {
     animation: none;
   }
-
-  /* Liquid glass, where the browser can bend the backdrop (see the script).
-     The rim light works everywhere: a bright top edge and a faint lower one,
-     like light catching a curved surface. */
-  .nav-glass {
-    box-shadow:
-      inset 0 1px 0 0 rgb(255 255 255 / 0.25),
-      inset 0 -1px 0 0 rgb(255 255 255 / 0.08),
-      inset 0 0 12px 0 rgb(255 255 255 / 0.06);
+  /* During the change the pill is drawn on its own, and its glass has no page
+     behind it to blur: the group, which sits over the page's snapshots, blurs
+     them instead. */
+  ::view-transition-group(navbar) {
+    border-radius: 9999px;
+    backdrop-filter: blur(4px);
   }
-  html[data-liquid-glass] .nav-glass {
-    background-color: rgb(255 255 255 / 0.06);
-    backdrop-filter: url(#nav-glass-filter);
+  html[data-liquid-glass]::view-transition-group(navbar) {
+    backdrop-filter: url(#glass-nav);
   }
 
   /* Snapshots cover the page during a view transition, so the cursor would
@@ -142,57 +114,17 @@ const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 
 <script>
   import { resolveHref, isCurrent } from '@/lib/nav';
+  import { initLiquidGlass, releaseLiquidGlass } from '@/scripts/liquid-glass';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /**
-   * Liquid glass: an SVG filter as the pill's backdrop-filter, displacing the
-   * page near its rim. Only Chromium renders SVG backdrop filters (Safari
-   * accepts the syntax and draws nothing, so @supports can't tell), and
-   * userAgentData is Chromium-only. Elsewhere the plain blur stays.
-   */
-  function initLiquidGlass() {
-    const glass = document.querySelector<HTMLElement>('.nav-glass');
-    const filter = document.getElementById('nav-glass-filter');
-    const image = filter?.querySelector('feImage');
-    if (!glass || !filter || !image || !('userAgentData' in navigator)) return;
-
-    // The map is drawn for one size, so it's redrawn whenever the pill
-    // resizes (it grows on hover). Red pushes sideways and green vertically:
-    // 0 one way, 255 the other, 128 not at all. Both ramp across the pill, and
-    // a blurred neutral core keeps the middle still, so only the rim bends.
-    const draw = (width: number, height: number) => {
-      const radius = height / 2;
-      const rim = Math.min(10, height / 3);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
-        <defs>
-          <linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
-          <linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
-          <filter id="b"><feGaussianBlur stdDeviation="${rim / 2}"/></filter>
-        </defs>
-        <rect width="${width}" height="${height}" fill="url(#x)"/>
-        <rect width="${width}" height="${height}" fill="url(#y)" style="mix-blend-mode:screen"/>
-        <rect x="${rim}" y="${rim}" width="${width - 2 * rim}" height="${height - 2 * rim}" rx="${radius - rim}" fill="rgb(128,128,0)" filter="url(#b)"/>
-      </svg>`;
-      for (const [el, attrs] of [
-        [filter, { width, height }],
-        [image, { width, height, href: `data:image/svg+xml,${encodeURIComponent(svg)}` }],
-      ] as const) {
-        for (const [name, value] of Object.entries(attrs)) el.setAttribute(name, String(value));
-      }
-    };
-
-    new ResizeObserver(([entry]) => {
-      const box = entry.borderBoxSize[0];
-      draw(Math.round(box.inlineSize), Math.round(box.blockSize));
-    }).observe(glass);
-    const flag = () => (document.documentElement.dataset.liquidGlass = '');
-    flag();
-    // The swap rewrites <html>'s attributes.
-    document.addEventListener('astro:after-swap', flag);
-  }
-
+  // Liquid glass on the navbar and on the page's glass buttons. The navbar's
+  // stays across pages; the page's are set up again after each swap.
   initLiquidGlass();
+  document.addEventListener('astro:after-swap', initLiquidGlass);
+  document.addEventListener('astro:before-swap', () =>
+    releaseLiquidGlass((el) => !!el.closest('#navbar'))
+  );
 
   /**
    * Point the persisted links (navbar and mobile menu) at the new page, and
