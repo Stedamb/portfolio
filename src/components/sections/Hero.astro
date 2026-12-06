@@ -46,7 +46,7 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
         />
       </h2>
       <AnimatedButtons />
-      <div class="hover:text-primary absolute bottom-8 left-1/2 -translate-x-1/2 text-white transition-colors">
+      <div class="arrow-enter hover:text-primary absolute bottom-8 left-1/2 -translate-x-1/2 text-white transition-colors">
         <a href="#tech" class="scroll-to-link" aria-label="Scroll to About section">
           <ArrowDown size={24} />
         </a>
@@ -67,7 +67,16 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
       transform: translateY(calc(100% + 1.25rem + 2px));
     }
   }
+  /* The scroll arrow comes last, 1s in, the same way up from below. */
+  @keyframes arrow-slide-up {
+    from {
+      transform: translateY(calc(100% + 2rem));
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .arrow-enter {
+      animation: arrow-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 1s both;
+    }
     .sound-enter {
       animation: sound-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 0.55s both;
     }
