@@ -22,19 +22,38 @@ const filters = new WeakMap<Element, SVGFilterElement>();
  * sideways and green vertically: 0 one way, 255 the other, 128 not at all.
  * Both ramp across the box, and a blurred neutral core keeps the middle still,
  * so only the rim bends.
+ *
+ * Drawn once on a canvas and handed over as a PNG: as an SVG image, the filter
+ * re-rasterized it on every frame the page repainted.
  */
 function displacementMap(w: number, h: number, r: number, rim: number) {
-  const svg = `<svg xmlns="${SVG_NS}" width="${w}" height="${h}">
-    <defs>
-      <linearGradient id="x"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>
-      <linearGradient id="y" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>
-      <filter id="b"><feGaussianBlur stdDeviation="${rim / 2}"/></filter>
-    </defs>
-    <rect width="${w}" height="${h}" fill="url(#x)"/>
-    <rect width="${w}" height="${h}" fill="url(#y)" style="mix-blend-mode:screen"/>
-    <rect x="${rim}" y="${rim}" width="${w - 2 * rim}" height="${h - 2 * rim}" rx="${Math.max(0, r - rim)}" fill="rgb(128,128,0)" filter="url(#b)"/>
-  </svg>`;
-  return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return '';
+
+  const x = ctx.createLinearGradient(0, 0, w, 0);
+  x.addColorStop(0, '#000');
+  x.addColorStop(1, '#f00');
+  ctx.fillStyle = x;
+  ctx.fillRect(0, 0, w, h);
+
+  const y = ctx.createLinearGradient(0, 0, 0, h);
+  y.addColorStop(0, '#000');
+  y.addColorStop(1, '#0f0');
+  ctx.globalCompositeOperation = 'screen';
+  ctx.fillStyle = y;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.filter = `blur(${rim / 2}px)`;
+  ctx.fillStyle = 'rgb(128, 128, 0)';
+  ctx.beginPath();
+  ctx.roundRect(rim, rim, w - 2 * rim, h - 2 * rim, Math.max(0, r - rim));
+  ctx.fill();
+
+  return canvas.toDataURL();
 }
 
 // One observer for every glass element: the map is drawn for one size, so it's
