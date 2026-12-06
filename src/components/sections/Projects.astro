@@ -1,24 +1,37 @@
 ---
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import Card from '@/components/ui/card.astro';
 import Button from '@/components/ui/button.astro';
 import { projects } from '@/data/projects';
 import { Image } from 'astro:assets';
+
+interface Props {
+  /** The /projects page renders the grid as its main heading. */
+  headingLevel?: 'h1' | 'h2';
+  class?: string;
+}
+
+const { headingLevel: Heading = 'h2', class: className = 'py-20' } = Astro.props;
+// Card titles sit one level below the section heading.
+const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
 ---
 
-<section id="projects" class="relative overflow-hidden py-20">
+<section id="projects" class:list={['relative overflow-hidden', className]}>
   <!-- Background gradients -->
   <div class="bg-background absolute inset-0">
     <div class="absolute inset-0 bg-[radial-gradient(at_47%_33%,hsl(0,0%,100%)_0,transparent_59%)] opacity-10"></div>
   </div>
 
   <div class="relative mx-auto max-w-6xl px-4">
-    <h2 class="mb-12 text-center font-serif text-3xl font-normal italic md:text-4xl">
+    <Heading class="mb-12 text-center font-serif text-3xl font-normal italic md:text-4xl">
       Featured Projects
-    </h2>
+    </Heading>
     <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => (
-        <Card color={project.color} class={`overflow-hidden p-4 ${project.border}`}>
+        <Card
+          color={project.color}
+          class={`ring-foreground/60 overflow-hidden p-4 has-[.case-link:focus-visible]:ring-2 ${project.border}`}
+        >
           <div class="relative aspect-4/3 overflow-hidden rounded-lg">
             <Image
               src={project.image}
@@ -35,10 +48,26 @@ import { Image } from 'astro:assets';
           </div>
 
           <div class="flex flex-col gap-3 pt-4">
-            <h3 class="text-xl font-bold">{project.title}</h3>
+            <CardHeading class="text-xl font-bold">
+              {/* The whole card opens the case study: this link stretches over it,
+                  and the buttons below sit on top of it. */}
+              <a
+                href={`/projects/${project.slug}`}
+                class="case-link after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none"
+              >
+                {project.title}
+              </a>
+            </CardHeading>
             <p class="text-muted-foreground">{project.description}</p>
+            <span
+              aria-hidden="true"
+              class="text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+            >
+              Read the case study
+              <ArrowRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+            </span>
           </div>
-          <div class="mt-auto flex w-full flex-wrap gap-4 pt-4">
+          <div class="relative z-10 mt-auto flex w-full flex-wrap gap-4 pt-4">
             <Button
               href={project.github}
               target="_blank"

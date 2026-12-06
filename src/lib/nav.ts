@@ -11,7 +11,11 @@ export function resolveHref(href: string, pathname: string) {
   return href.startsWith('/#') ? href.slice(1) : href;
 }
 
-/** Whether a menu item is the page being viewed (sections never are). */
+/**
+ * Whether a menu item is the page being viewed, or a page under it (a case
+ * study counts as Projects). Sections never are.
+ */
 export function isCurrent(href: string, pathname: string) {
-  return href === pathname;
+  if (href === pathname) return true;
+  return href !== '/' && !href.includes('#') && pathname.startsWith(`${href}/`);
 }

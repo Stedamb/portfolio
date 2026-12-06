@@ -13,7 +13,16 @@ export default defineConfig({
   output: 'server',
   adapter: vercel({ imageService: true }),
 
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      // Case studies are rendered on request, so the sitemap can't find them on
+      // its own: keep in step with the slugs in src/data/projects.ts.
+      customPages: ['big-bench-app', 'da-lenin-barber-shop', 'video-portfolio'].map(
+        (slug) => `https://www.stedamb.dev/projects/${slug}`
+      ),
+    }),
+  ],
 
   // One small stylesheet: inline it so first paint doesn't wait on a CSS request.
   build: {

@@ -11,7 +11,7 @@ export interface Route {
 export const routes: Route[] = [
   { name: 'Home', href: '/', icon: House },
   { name: 'Tech', href: '/tech', icon: Cpu },
-  { name: 'Projects', href: '/#projects', icon: CodeXml },
+  { name: 'Projects', href: '/projects', icon: CodeXml },
   { name: 'Contact', href: '/#contact', icon: Mail },
 ];
 
