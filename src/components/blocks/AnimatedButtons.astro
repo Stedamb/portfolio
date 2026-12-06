@@ -3,7 +3,8 @@ import Button from '@/components/ui/button.astro';
 import { socialLinks } from '@/data/site';
 ---
 
-{/* The social icons share the CV icon's hairline stroke. The sprite's social
+{/* The social icons draw at 20px and the CV icon at 30px, so a 1.5 stroke here
+    matches the CV icon's 1 (both 1.25px on screen). The sprite's social
     symbols carry no stroke width, so each use sets its own.
     Bigger icons and tighter gaps keep the row as wide as before (3 × 2.5rem +
     2 × 0.625rem = 3 × 2.25rem + 2 × 1rem), so the CV button keeps its width; the
@@ -19,7 +20,7 @@ import { socialLinks } from '@/data/site';
     class="h-10 w-10"
     style="animation-delay: 0.3s"
   >
-    <svg class="h-6 w-6 stroke-1" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#github"></use>
     </svg>
     <span class="sr-only">GitHub</span>
@@ -34,7 +35,7 @@ import { socialLinks } from '@/data/site';
     class="h-10 w-10"
     style="animation-delay: 0.4s"
   >
-    <svg class="h-6 w-6 stroke-1" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#linkedin"></use>
     </svg>
     <span class="sr-only">LinkedIn</span>
@@ -47,7 +48,7 @@ import { socialLinks } from '@/data/site';
     class="h-10 w-10"
     style="animation-delay: 0.5s"
   >
-    <svg class="h-6 w-6 stroke-1" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#mail"></use>
     </svg>
     <span class="sr-only">Email</span>
