@@ -43,8 +43,8 @@ const categories = [
 </script>
 
 <style is:global>
-  /* Slide only, no fade. It starts 0.2s in, with the navbar's and the sound
-     button's entrances (src/components/layout/Navbar.astro, Hero.astro). */
+  /* Slide only, no fade. It starts 0.4s in, with the sound button and 0.2s
+     after the navbar (src/components/layout/Navbar.astro, Hero.astro). */
   @keyframes cookie-slide-up {
     from {
       transform: translateY(calc(100% + 1rem));
@@ -64,7 +64,7 @@ const categories = [
     }
   }
   .cookie-enter {
-    animation: cookie-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 0.2s both;
+    animation: cookie-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 0.4s both;
   }
   .cookie-exit {
     animation: cookie-slide-down 0.4s ease-in forwards;
