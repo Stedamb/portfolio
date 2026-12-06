@@ -54,7 +54,7 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
     </div>
     {/* Level with the cookie pill: centered on its height (3.25rem + 4px)
         at the same 1rem from the bottom, and as far from the right edge. It
-        slides up with the banner, 0.2s after the navbar. */}
+        slides up 0.1s after the banner. */}
     <div class="sound-enter absolute right-[calc(1.25rem+2px)] bottom-[calc(1.25rem+2px)]">
       <WavesSound />
     </div>
@@ -69,7 +69,7 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
   }
   @media (prefers-reduced-motion: no-preference) {
     .sound-enter {
-      animation: sound-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 0.4s both;
+      animation: sound-slide-up 1s cubic-bezier(0.19, 1, 0.22, 1) 0.5s both;
     }
   }
   /* Parallax on the compositor: the video moves with scroll, without JS running
