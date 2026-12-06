@@ -1,37 +1,221 @@
 ---
-import Button from '@/components/ui/button.astro';
-import MobileMenu from '@/components/layout/MobileMenu.astro';
-import { routes } from '@/data/routes';
+import { routes, resolveHref, isCurrent } from '@/data/routes';
 
-const isHome = Astro.url.pathname === '/';
-const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
+const { pathname } = Astro.url;
+// Pages outside the menu (legal pages, 404) still render the highlight, hidden,
+// so there is always one element to move.
+const hasCurrent = routes.some(({ href }) => isCurrent(href, pathname));
 ---
 
-<div
+{/* A floating pill, centered at the top. The full-width wrapper (not the pill)
+    is what slides away on scroll, so the pill needs no transform to center.
+    It persists across pages: the same element stays hovered and expanded, and
+    the script below updates its links after each navigation. */}
+<header
   id="navbar"
-  class="absolute top-0 left-0 z-50 w-full transition-[translate,background-color] duration-300"
+  transition:persist="navbar"
+  class="pointer-events-none fixed inset-x-0 top-6 z-50 flex justify-center px-4 transition-[translate] duration-300 ease-in-out lg:top-8"
 >
-  {/* Mobile Menu */}
-  <MobileMenu />
+  {/* Compact at rest; on desktop, hovering or tabbing into it opens the links
+      up. data-expanded holds it open through a page change (see the script).
+      On smaller screens it shows the icons only, at a fixed size: a tap would
+      leave it hovered. */}
+  <div
+    id="navbar-pill"
+    class="group/pill pointer-events-auto relative isolate rounded-full border border-white/20 p-1 shadow-xs transition-[padding] duration-300 ease-out lg:hover:p-1.5 lg:has-focus-visible:p-1.5 lg:data-expanded:p-1.5"
+  >
+    {/* The glass sits on its own layer: backdrop-filter on the pill would turn
+        it into the containing block of anything fixed inside it. Everywhere it
+        blurs like the outline buttons (the CV button); where the browser can,
+        it's liquid glass and also bends the page at its rim
+        (src/scripts/liquid-glass.ts). */}
+    <span
+      aria-hidden="true"
+      data-glass="nav"
+      class="glass-rim absolute inset-0 -z-10 rounded-full bg-white/10 backdrop-blur-xs data-glass-ready:bg-white/6"
+    />
 
-  {/* Desktop Menu */}
-  <div class="hidden justify-center gap-4 p-6 lg:flex">
-    {navRoutes.map((route) => (
-      <Button
-        variant="link"
-        size="sm"
-        class="nav-scroll-to px-2 text-2xl opacity-90"
-        href={isHome || route.href.startsWith('/') ? route.href : '/' + route.href}
-      >
-        {route.name}
-      </Button>
-    ))}
+    <nav aria-label="Main">
+      <ul class="flex items-center gap-1 transition-[gap] duration-300 ease-out lg:group-hover/pill:gap-1.5 lg:group-has-focus-visible/pill:gap-1.5 lg:group-data-expanded/pill:gap-1.5">
+        {routes.map(({ name, href, icon: Icon }, i) => {
+          const current = isCurrent(href, pathname);
+          return (
+            <li>
+              <a
+                href={resolveHref(href, pathname)}
+                data-route={href}
+                aria-current={current ? 'page' : undefined}
+                class="focus-visible:ring-foreground/60 relative isolate flex items-center gap-2 rounded-full p-3 text-sm transition-[background-color,padding] duration-300 ease-out hover:bg-white/5 focus-visible:ring-2 focus-visible:outline-none lg:px-3.5 lg:py-1.5 lg:group-hover/pill:px-5 lg:group-hover/pill:py-2.5 lg:group-has-focus-visible/pill:px-5 lg:group-has-focus-visible/pill:py-2.5 lg:group-data-expanded/pill:px-5 lg:group-data-expanded/pill:py-2.5"
+              >
+                {/* The current-page highlight: one element, moved between links. */}
+                {(current || (!hasCurrent && i === 0)) && (
+                  <span
+                    data-nav-indicator
+                    aria-hidden="true"
+                    hidden={!hasCurrent}
+                    class="absolute inset-0 -z-10 rounded-full bg-white/10"
+                  />
+                )}
+                <Icon className="size-5 lg:size-4" aria-hidden="true" />
+                <span class="sr-only lg:not-sr-only">{name}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   </div>
-</div>
+</header>
+
+<style is:global>
+  /* Named only while a page change runs, so it's drawn above the page's
+     snapshots. An element with a view-transition-name is the backdrop root of
+     its children, so a permanent name would leave the glass nothing to blur. */
+  html:active-view-transition #navbar-pill {
+    view-transition-name: navbar;
+  }
+
+  /* The pill is the same element on both sides of a page change, so show only
+     the live new state, with no animation of its own: the highlight slides
+     there, and the old snapshot would leave a ghost of it behind. */
+  ::view-transition-old(navbar) {
+    display: none;
+  }
+  ::view-transition-group(navbar),
+  ::view-transition-new(navbar) {
+    animation: none;
+  }
+  /* During the change the pill is drawn on its own, and its glass has no page
+     behind it to blur: the group, which sits over the page's snapshots, blurs
+     them instead. */
+  ::view-transition-group(navbar) {
+    border-radius: 9999px;
+    backdrop-filter: blur(4px);
+  }
+  html[data-liquid-glass]::view-transition-group(navbar) {
+    backdrop-filter: url(#glass-nav);
+  }
+
+  /* Snapshots cover the page during a view transition, so the cursor would
+     drop to an arrow mid-click. Keep the link's pointer until it ends. */
+  html[data-nav-pointer],
+  html[data-nav-pointer]::view-transition {
+    cursor: pointer;
+  }
+</style>
 
 <script>
-  // Each page renders its own navbar, so the scroll listener is tied to one
-  // page and removed before the next swap instead of piling up.
+  import { resolveHref, isCurrent } from '@/lib/nav';
+  import { initLiquidGlass, releaseLiquidGlass } from '@/scripts/liquid-glass';
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Liquid glass on the navbar and on the page's glass buttons. The navbar's
+  // stays across pages; the page's are set up again after each swap.
+  initLiquidGlass();
+  document.addEventListener('astro:after-swap', initLiquidGlass);
+  document.addEventListener('astro:before-swap', () =>
+    releaseLiquidGlass((el) => !!el.closest('#navbar'))
+  );
+
+  /**
+   * Point the persisted navbar links at the new page, and
+   * slide the highlight from the previous page's link to the current one.
+   */
+  function syncLinks() {
+    const { pathname } = window.location;
+    const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
+    const from = indicator && !indicator.hidden ? indicator.getBoundingClientRect() : undefined;
+    let next: HTMLAnchorElement | undefined;
+
+    document.querySelectorAll<HTMLAnchorElement>('a[data-route]').forEach((link) => {
+      const route = link.dataset.route ?? '';
+      const current = isCurrent(route, pathname);
+      link.setAttribute('href', resolveHref(route, pathname));
+      if (current) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      if (current && link.closest('#navbar')) next = link;
+    });
+
+    if (!indicator) return;
+    if (!next) {
+      indicator.hidden = true;
+      return;
+    }
+    indicator.hidden = false;
+    if (indicator.parentElement === next) return;
+
+    next.prepend(indicator);
+    if (!from || reducedMotion.matches) return;
+
+    // FLIP: start where it was, then settle into the new link. Width and height
+    // (not scale) keep the rounded ends round on the way.
+    const to = indicator.getBoundingClientRect();
+    indicator.animate(
+      [
+        {
+          transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)`,
+          width: `${from.width}px`,
+          height: `${from.height}px`,
+        },
+        { transform: 'none', width: `${to.width}px`, height: `${to.height}px` },
+      ],
+      { duration: 450, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+    );
+  }
+
+  document.addEventListener('astro:after-swap', syncLinks);
+
+  // A view transition lays its snapshots over the page, so the pill loses
+  // :hover until it ends and would shrink mid-navigation. Hold it open from the
+  // click until the pointer has really left.
+  // Set when the navigation came from a link under the pointer (any link, not
+  // just the navbar's); cleared when the transition ends.
+  let keepPointer = false;
+  const applyPointer = () => {
+    if (keepPointer) document.documentElement.dataset.navPointer = '';
+    else delete document.documentElement.dataset.navPointer;
+  };
+
+  document.addEventListener('astro:before-preparation', (event) => {
+    const pill = document.getElementById('navbar-pill');
+    if (pill?.matches(':hover')) pill.dataset.expanded = '';
+
+    const { sourceElement } = event as Event & { sourceElement?: Element };
+    keepPointer = !!sourceElement?.matches(':hover');
+    applyPointer();
+  });
+
+  // The swap rewrites <html>'s attributes, so put the flag back right away.
+  document.addEventListener('astro:after-swap', applyPointer);
+
+  // Released on the first pointer move outside it, once the transition is over
+  // (during it every move would look like the pointer is elsewhere).
+  function armRelease() {
+    const pill = document.getElementById('navbar-pill');
+    if (!pill || !('expanded' in pill.dataset)) return;
+    const release = (event: PointerEvent) => {
+      if (pill.contains(event.target as Node)) return;
+      delete pill.dataset.expanded;
+      document.removeEventListener('pointermove', release);
+    };
+    document.addEventListener('pointermove', release);
+  }
+
+  document.addEventListener('astro:before-swap', (event) => {
+    const { viewTransition } = event as Event & {
+      viewTransition?: { finished: Promise<unknown> };
+    };
+    // Without view transitions (old browsers) the swap is the end.
+    (viewTransition?.finished ?? Promise.resolve()).finally(() => {
+      armRelease();
+      keepPointer = false;
+      applyPointer();
+    });
+  });
+
+  // The navbar outlives each page, but the scroll listener is set up per page
+  // and removed before the next swap instead of piling up.
   let scrollListener: AbortController | undefined;
   document.addEventListener('astro:before-swap', () => scrollListener?.abort());
 
@@ -39,53 +223,16 @@ const navRoutes = isHome ? routes : [{ name: 'Home', href: '/' }];
     scrollListener?.abort();
     scrollListener = new AbortController();
     const navbar = document.getElementById('navbar');
-    let lastScroll = 0;
+    // A new page starts at the top: bring the bar back if the last one hid it.
+    navbar?.classList.remove('-translate-y-[calc(100%+2rem)]');
+    let lastScroll = window.scrollY;
 
+    // Always visible near the top; further down it hides while scrolling
+    // down and comes back as soon as the user scrolls up.
     const handleScroll = () => {
       const currentScroll = window.scrollY;
-
-      if (currentScroll > window.innerHeight * 0.8) {
-        navbar?.classList.remove('absolute', 'hidden');
-        navbar?.classList.add(
-          'fixed',
-          'bg-background/95',
-          'md:bg-background/80',
-          'md:backdrop-blur-lg',
-          'shadow-md'
-        );
-
-        if (currentScroll < lastScroll) {
-          navbar?.classList.remove('-translate-y-full');
-          navbar?.classList.add('translate-y-0');
-        } else {
-          navbar?.classList.remove('translate-y-0');
-          navbar?.classList.add('-translate-y-full');
-        }
-      } else if (currentScroll > window.innerHeight * 0.5) {
-        navbar?.classList.remove('absolute', 'translate-y-0');
-        navbar?.classList.add(
-          'hidden',
-          'fixed',
-          '-translate-y-full',
-          'bg-background/95',
-          'md:bg-background/80',
-          'md:backdrop-blur-lg',
-          'shadow-md'
-        );
-      } else {
-        navbar?.classList.remove(
-          'hidden',
-          'fixed',
-          '-translate-y-full',
-          'translate-y-0',
-          'bg-background/95',
-          'md:bg-background/80',
-          'md:backdrop-blur-lg',
-          'shadow-md'
-        );
-        navbar?.classList.add('absolute');
-      }
-
+      const hide = currentScroll > 120 && currentScroll > lastScroll;
+      navbar?.classList.toggle('-translate-y-[calc(100%+2rem)]', hide);
       lastScroll = currentScroll;
     };
 

@@ -1,12 +1,9 @@
-# Allow all search engines to crawl the site
+# Everyone, search engines and AI crawlers alike, may read the whole site.
 User-agent: *
 Allow: /
 
-# Disallow crawling of API routes and decorative assets
+# Except the contact API and the decorative hero video.
 Disallow: /api/
-Disallow: /assets/waves.webm
-
-# Host
-Host: https://www.stedamb.dev
+Disallow: /assets/waves
 
 Sitemap: https://www.stedamb.dev/sitemap-index.xml

@@ -1,33 +1,70 @@
 ---
-import { ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import Card from '@/components/ui/card.astro';
 import Button from '@/components/ui/button.astro';
+import ListingLink from '@/components/ui/ListingLink.astro';
 import { projects } from '@/data/projects';
 import { Image } from 'astro:assets';
+
+interface Props {
+  /** The /projects page renders the grid as its main heading. */
+  headingLevel?: 'h1' | 'h2';
+  class?: string;
+  /** Show only the first n projects, with a link to the full list. */
+  limit?: number;
+  /** Cards per row on large screens. Three use a wider stage. */
+  columns?: 2 | 3;
+}
+
+const {
+  headingLevel: Heading = 'h2',
+  class: className = 'py-20',
+  limit,
+  columns = 2,
+} = Astro.props;
+const shown = limit ? projects.slice(0, limit) : projects;
+
+const layout = {
+  2: {
+    stage: 'max-w-4xl',
+    grid: 'md:grid-cols-2',
+    sizes: '(min-width: 896px) 27rem, (min-width: 768px) 50vw, 100vw',
+  },
+  3: {
+    stage: 'max-w-6xl',
+    grid: 'md:grid-cols-2 lg:grid-cols-3',
+    sizes: '(min-width: 1152px) 22rem, (min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw',
+  },
+}[columns];
+// Card titles sit one level below the section heading.
+const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
 ---
 
-<section id="projects" class="relative overflow-hidden py-20">
+<section id="projects" class:list={['relative overflow-hidden', className]}>
   <!-- Background gradients -->
   <div class="bg-background absolute inset-0">
     <div class="absolute inset-0 bg-[radial-gradient(at_47%_33%,hsl(0,0%,100%)_0,transparent_59%)] opacity-10"></div>
   </div>
 
-  <div class="relative mx-auto max-w-6xl px-4">
-    <h2 class="mb-12 text-center font-serif text-3xl font-normal italic md:text-4xl">
+  <div class:list={['relative mx-auto px-4', layout.stage]}>
+    <Heading class="mb-8 text-center font-serif text-3xl font-normal italic md:text-4xl">
       Featured Projects
-    </h2>
-    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {projects.map((project) => (
-        <Card color={project.color} class={`overflow-hidden p-4 ${project.border}`}>
-          <div class="relative aspect-4/3 overflow-hidden rounded-lg">
+    </Heading>
+    <div class:list={['grid grid-cols-1 gap-4', layout.grid]}>
+      {shown.map((project) => (
+        <Card
+          color={project.color}
+          class={`ring-foreground/60 overflow-hidden p-4 has-[.case-link:focus-visible]:ring-2 ${project.border}`}
+        >
+          <div class="relative aspect-video overflow-hidden rounded-lg">
             <Image
               src={project.image}
               alt={project.title}
               title={project.title}
               width={800}
-              height={533}
+              height={450}
               widths={[480, 800, 1200]}
-              sizes="(min-width: 1024px) 30vw, (min-width: 768px) 50vw, 100vw"
+              sizes={layout.sizes}
               quality={75}
               loading="lazy"
               class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
@@ -35,10 +72,26 @@ import { Image } from 'astro:assets';
           </div>
 
           <div class="flex flex-col gap-3 pt-4">
-            <h3 class="text-xl font-bold">{project.title}</h3>
+            <CardHeading class="text-xl font-bold">
+              {/* The whole card opens the case study: this link stretches over it,
+                  and the buttons below sit on top of it. */}
+              <a
+                href={`/projects/${project.slug}`}
+                class="case-link after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none"
+              >
+                {project.title}
+              </a>
+            </CardHeading>
             <p class="text-muted-foreground">{project.description}</p>
+            <span
+              aria-hidden="true"
+              class="text-muted-foreground group-hover:text-foreground inline-flex items-center gap-1.5 text-sm transition-colors"
+            >
+              Read the case study
+              <ArrowRight className="size-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" />
+            </span>
           </div>
-          <div class="mt-auto flex w-full flex-wrap gap-4 pt-4">
+          <div class="relative z-10 mt-auto flex w-full flex-wrap gap-4 pt-4">
             <Button
               href={project.github}
               target="_blank"
@@ -46,7 +99,7 @@ import { Image } from 'astro:assets';
               variant="glass"
               class={`flex flex-1 items-center justify-center gap-2 ${project.border}`}
             >
-              <svg class="size-4" aria-hidden="true">
+              <svg class="size-4 stroke-2" aria-hidden="true">
                 <use href="/icons/icons.svg#github"></use>
               </svg>
               <span class="font-medium lg:text-sm">GitHub</span>
@@ -65,5 +118,10 @@ import { Image } from 'astro:assets';
         </Card>
       ))}
     </div>
+    {shown.length < projects.length && (
+      <div class="mt-8 flex justify-center">
+        <ListingLink href="/projects">All projects</ListingLink>
+      </div>
+    )}
   </div>
 </section>

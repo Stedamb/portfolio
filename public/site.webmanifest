@@ -1,6 +1,10 @@
 {
   "name": "Stefano D'Ambrosio",
   "short_name": "Stedamb",
+  "description": "Front-end developer in Berlin: portfolio, case studies and contact.",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "en",
   "icons": [
     {
       "src": "/favicon/web-app-manifest-192x192.png",

@@ -1,8 +1,8 @@
 ---
 import CookieConsentBannerScript from '@/components/seo/CookieConsentBannerScript.astro';
-
-const cookieConsent = Astro.cookies.get('cookie-consent')?.value;
-const hasConsent = cookieConsent === 'accepted' || cookieConsent === 'rejected';
+// Pages are prerendered, so the consent cookie is read in the browser: the
+// script below loads GTM after an earlier "accept", or shows the banner when
+// there is no answer yet.
 ---
 
 <script is:inline>
@@ -19,19 +19,14 @@ const hasConsent = cookieConsent === 'accepted' || cookieConsent === 'rejected';
   };
 </script>
 
-{cookieConsent === 'accepted' && <script is:inline>
-  window.__loadGTM();
-</script>}
-
 <style is:global>
+  /* Slide only, no fade: the banner is painted (and counted) from its first frame. */
   @keyframes cookie-slide-up {
     from {
       transform: translateY(100%);
-      opacity: 0;
     }
     to {
       transform: translateY(0);
-      opacity: 1;
     }
   }
   @keyframes cookie-slide-down {
@@ -50,42 +45,48 @@ const hasConsent = cookieConsent === 'accepted' || cookieConsent === 'rejected';
   .cookie-exit {
     animation: cookie-slide-down 0.4s ease-in forwards;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-enter,
+    .cookie-exit {
+      animation-duration: 1ms;
+    }
+  }
 </style>
 
-{!hasConsent && (
-  <div
-    id="cookie-consent-banner"
-    class="fixed right-0 bottom-0 left-0 z-50 hidden border-t border-white/12.5 bg-background/95 md:bg-white/5 md:backdrop-blur-lg"
-  >
-    <div class="mx-auto flex max-w-7xl flex-col items-start gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-      <div class="flex-1">
-        <p class="text-foreground/80 text-sm">
-          This site uses cookies to improve your experience.
-          <a
-            href="/cookie-policy"
-            aria-label="Read the cookie policy"
-            class="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
-          >
-            Cookie policy
-          </a>
-        </p>
-      </div>
-      <div class="flex shrink-0 items-center gap-3">
-        <button
-          onclick="window.__cookieReject()"
-          class="text-foreground/70 hover:text-foreground cursor-pointer rounded-lg border border-white/12.5 bg-white/5 px-4 py-2 text-sm transition-colors hover:bg-white/10"
+{/* Persisted: the router keeps it (and its state) across page changes. */}
+<div
+  id="cookie-consent-banner"
+  transition:persist="cookie-consent"
+  class="fixed right-0 bottom-0 left-0 z-50 hidden border-t border-white/12.5 bg-background/95 md:bg-white/5 md:backdrop-blur-lg"
+>
+  <div class="mx-auto flex max-w-7xl flex-col items-start gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+    <div class="flex-1">
+      <p class="text-foreground/80 text-sm">
+        This site uses cookies to improve your experience.{' '}
+        <a
+          href="/cookie-policy"
+          aria-label="Read the cookie policy"
+          class="text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
         >
-          Reject All
-        </button>
-        <button
-          onclick="window.__cookieAccept()"
-          class="text-foreground/90 hover:text-foreground cursor-pointer rounded-lg border border-white/12.5 bg-linear-to-br from-blue-500/10 to-cyan-500/10 px-4 py-2 text-sm font-semibold shadow-xs transition-colors hover:bg-white/10"
-        >
-          Accept All
-        </button>
-      </div>
+          Cookie policy
+        </a>
+      </p>
+    </div>
+    <div class="flex shrink-0 items-center gap-3">
+      <button
+        onclick="window.__cookieReject()"
+        class="text-foreground/70 hover:text-foreground cursor-pointer rounded-lg border border-white/12.5 bg-white/5 px-4 py-2 text-sm transition-colors hover:bg-white/10"
+      >
+        Reject All
+      </button>
+      <button
+        onclick="window.__cookieAccept()"
+        class="text-foreground/90 hover:text-foreground cursor-pointer rounded-lg border border-white/12.5 bg-linear-to-br from-blue-500/10 to-cyan-500/10 px-4 py-2 text-sm font-semibold shadow-xs transition-colors hover:bg-white/10"
+      >
+        Accept All
+      </button>
     </div>
   </div>
-)}
+</div>
 
-{!hasConsent && <CookieConsentBannerScript />}
+<CookieConsentBannerScript />

@@ -1,5 +1,5 @@
 ---
-// Rendered only when no consent cookie is set. Kept in its own component because
+// Kept in its own component because
 // a multi-statement inline script nested inside an Astro `{cond && (...)}` expression
 // is parsed as JSX children, which prettier cannot parse.
 // Avoid writing the literal script tag opener in this comment: Vite's dependency
@@ -49,6 +49,11 @@
     window.__cookieAccept = accept;
     window.__cookieReject = reject;
 
-    setTimeout(showBanner, 1000);
+    // Inline scripts run once per visit: the banner persists across pages.
+    var answer = (document.cookie.match(/(?:^|; )cookie-consent=([^;]*)/) || [])[1];
+    if (answer === 'accepted') window.__loadGTM();
+    // Shown with the first paint, not after a delay: as the largest text on a
+    // first visit, a late banner would be the page's LCP.
+    else if (answer !== 'rejected') showBanner();
   })();
 </script>

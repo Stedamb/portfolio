@@ -1,15 +1,27 @@
 export const site = {
   name: "Stefano D'Ambrosio",
-  title: "Stefano D'Ambrosio - Portfolio",
+  title: "Stefano D'Ambrosio - Front-End Developer in Berlin",
   description:
     "Stefano D'Ambrosio, front-end developer in Berlin. Fast, content-driven websites and web apps with Astro, React and TypeScript, from design to deployment.",
   url: 'https://www.stedamb.dev',
-  image: '/assets/og-image.png',
+  image: '/assets/og-image.jpg',
   email: 'stedamb@gmail.com',
   twitter: '@stedamb',
   themeColor: '#000000',
+  /** Open Graph locale, and the BCP 47 tag for schema.org's inLanguage. */
   locale: 'en_US',
-  keywords: "Stefano D'Ambrosio, portfolio, front-end developer, web developer, Astro, React, TypeScript, Berlin",
+  language: 'en',
+  knowsAbout: [
+    'Astro',
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'Next.js',
+    'Supabase',
+    'Sanity',
+    'Web performance',
+    'Technical SEO',
+  ],
 } as const;
 
 export const socialLinks = {

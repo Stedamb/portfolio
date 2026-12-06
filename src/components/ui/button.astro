@@ -10,7 +10,7 @@ const buttonVariants = cva(
         default: 'bg-foreground text-background shadow-sm hover:bg-primary/90',
         destructive: 'bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90',
         outline:
-          'border shadow-xs rounded-full border-white/20 bg-white/10 backdrop-blur-xs hover:bg-white/20 hover:border-accent-foreground active:scale-[.95]',
+          'glass-rim border rounded-full border-white/20 bg-white/10 backdrop-blur-xs hover:bg-white/20 hover:border-accent-foreground active:scale-[.95]',
         secondary: 'bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
@@ -36,6 +36,12 @@ const { variant = 'default', size = 'default', class: className, ...rest } = Ast
 const Tag = rest.href ? 'a' : 'button';
 ---
 
-<Tag class={cn(buttonVariants({ variant, size, className }))} {...rest}>
+{/* Outline buttons are glass: liquid glass where the browser can do it
+    (src/scripts/liquid-glass.ts), a plain blur elsewhere. */}
+<Tag
+  class={cn(buttonVariants({ variant, size, className }))}
+  data-glass={variant === 'outline' ? '' : undefined}
+  {...rest}
+>
   <slot />
 </Tag>

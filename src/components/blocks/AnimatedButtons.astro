@@ -3,7 +3,13 @@ import Button from '@/components/ui/button.astro';
 import { socialLinks } from '@/data/site';
 ---
 
-<div class="mx-auto grid w-fit grid-cols-3 gap-4 pt-4">
+{/* The social icons draw at 20px and the CV icon at 30px, so a 1.5 stroke here
+    matches the CV icon's 1 (both 1.25px on screen). The sprite's social
+    symbols carry no stroke width, so each use sets its own.
+    Bigger icons and tighter gaps keep the row as wide as before (3 × 2.5rem +
+    2 × 0.625rem = 3 × 2.25rem + 2 × 1rem), so the CV button keeps its width; the
+    same gap separates the row from it. */}
+<div class="mx-auto grid w-fit grid-cols-3 gap-2.5 pt-4">
   <Button
     href={socialLinks.github}
     target="_blank"
@@ -11,9 +17,10 @@ import { socialLinks } from '@/data/site';
     aria-label="Visit my GitHub profile"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.3s"
   >
-    <svg class="h-6 w-6" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#github"></use>
     </svg>
     <span class="sr-only">GitHub</span>
@@ -25,9 +32,10 @@ import { socialLinks } from '@/data/site';
     aria-label="Visit my LinkedIn profile"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.4s"
   >
-    <svg class="h-6 w-6" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#linkedin"></use>
     </svg>
     <span class="sr-only">LinkedIn</span>
@@ -37,9 +45,10 @@ import { socialLinks } from '@/data/site';
     aria-label="Send me an email"
     variant="outline"
     size="icon"
+    class="h-10 w-10"
     style="animation-delay: 0.5s"
   >
-    <svg class="h-6 w-6" aria-hidden="true">
+    <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#mail"></use>
     </svg>
     <span class="sr-only">Email</span>
@@ -51,11 +60,18 @@ import { socialLinks } from '@/data/site';
     aria-label="Download CV"
     variant="outline"
     size="fluid"
-    class="col-span-3 h-9"
+    class="relative col-span-3 h-9"
     style="animation-delay: 0.6s"
   >
     <span>CV</span>
-    <svg class="h-6 w-6" aria-hidden="true">
+    {/* The icon's circle is concentric with the button's rounded end: a 30px
+        icon in a 45px-tall pill sits 7.5px from the outer edge (6.5px inside
+        the 1px border). The label stays centered on the whole button, in line
+        with the row above. */}
+    <svg
+      class="absolute top-1/2 right-[6.5px] size-6! -translate-y-1/2 opacity-85"
+      aria-hidden="true"
+    >
       <use href="/icons/icons.svg#download"></use>
     </svg>
   </Button>

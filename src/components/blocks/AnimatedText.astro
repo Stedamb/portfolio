@@ -4,14 +4,17 @@ const chars = Array.from(text);
 ---
 
 <div class="overflow-hidden">
-  <div class={className} data-animated-text data-base-delay={delay}>
+  <div class={className}>
     {chars.map((char, i) => (
-      <span style={`--delay: ${delay + i * 0.08}s`}>{char === ' ' ? '\u00A0' : char}</span>
+      <span style={`--delay: ${delay + i * 0.08}s`}>{char === ' ' ? ' ' : char}</span>
     ))}
   </div>
 </div>
 
 <style>
+  /* Pure CSS, so the reveal starts with the first paint instead of waiting for
+     scripts and the load event: the name is the page's LCP element. The
+     router inserts new elements on each visit, so it replays every time. */
   @keyframes clipReveal {
     from {
       clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
@@ -23,18 +26,11 @@ const chars = Array.from(text);
 
   span {
     display: inline-block;
-    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
   }
 
-  [data-animated] span {
-    animation: clipReveal 1s cubic-bezier(0.77, 0, 0.175, 1) var(--delay) both;
+  @media (prefers-reduced-motion: no-preference) {
+    span {
+      animation: clipReveal 1s cubic-bezier(0.77, 0, 0.175, 1) var(--delay) both;
+    }
   }
 </style>
-
-<script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLElement>('[data-animated-text]').forEach((el) => {
-      el.dataset.animated = '';
-    });
-  });
-</script>
