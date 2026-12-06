@@ -35,13 +35,13 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
           color={project.color}
           class={`ring-foreground/60 overflow-hidden p-4 has-[.case-link:focus-visible]:ring-2 ${project.border}`}
         >
-          <div class="relative aspect-4/3 overflow-hidden rounded-lg">
+          <div class="relative aspect-video overflow-hidden rounded-lg">
             <Image
               src={project.image}
               alt={project.title}
               title={project.title}
               width={800}
-              height={533}
+              height={450}
               widths={[480, 800, 1200]}
               sizes="(min-width: 1152px) 34rem, (min-width: 768px) 50vw, 100vw"
               quality={75}
