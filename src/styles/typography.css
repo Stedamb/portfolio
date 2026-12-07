@@ -14,9 +14,23 @@
   font-display: swap;
 }
 
+/* Hero name only: Light Italic, Latin subset. Cormorant's x-height is small
+   (0.39 em), so size-adjust enlarges it to the size the hero was laid out at. */
 @font-face {
-  font-family: 'Roboto Serif';
-  src: url('/fonts/RobotoSerif-Italic.woff2') format('woff2');
+  font-family: 'Cormorant Garamond';
+  src: url('/fonts/CormorantGaramond-LightItalic.woff2') format('woff2');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  size-adjust: 112%;
+}
+
+/* Headings: Newsreader Italic, an instance at the display optical size
+   (opsz 48) and weight 400 of the Google Fonts variable font, subset to Latin:
+   23 KB against 144 KB for the full variable file. */
+@font-face {
+  font-family: 'Newsreader';
+  src: url('/fonts/Newsreader-Italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -45,13 +59,28 @@
   line-gap-override: 0%;
 }
 
+/* Measured from the font files' advance widths over the site's headings
+   (Cormorant's including the 112% above); ascent and descent are the web
+   font's typo metrics divided by the fallback's size-adjust. */
 @font-face {
-  font-family: 'Roboto Serif Fallback';
+  font-family: 'Cormorant Garamond Fallback';
   src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  font-weight: 300;
   font-style: italic;
-  size-adjust: 122.94%;
-  ascent-override: 75.65%;
-  descent-override: 19.52%;
+  size-adjust: 96.34%;
+  ascent-override: 107.41%;
+  descent-override: 33.36%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
+  font-weight: 400;
+  font-style: italic;
+  size-adjust: 96.72%;
+  ascent-override: 75.99%;
+  descent-override: 27.4%;
   line-gap-override: 0%;
 }
 

@@ -47,8 +47,8 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
   </div>
 
   <div class:list={['relative mx-auto px-4', layout.stage]}>
-    <Heading class="mb-8 text-center font-serif text-3xl font-normal italic md:text-4xl">
-      Featured Projects
+    <Heading class="mb-8 text-center font-serif text-3xl font-normal md:text-4xl italic">
+      Featured projects
     </Heading>
     <div class:list={['grid grid-cols-1 gap-4', layout.grid]}>
       {shown.map((project) => (
@@ -112,7 +112,7 @@ const CardHeading = Heading === 'h1' ? 'h2' : 'h3';
               class={`flex flex-1 items-center justify-center gap-2 ${project.border}`}
             >
               <ExternalLink className="size-4" />
-              <span class="font-medium lg:text-sm">Live Demo</span>
+              <span class="font-medium lg:text-sm">Live demo</span>
             </Button>
           </div>
         </Card>

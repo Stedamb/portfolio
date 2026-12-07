@@ -29,7 +29,7 @@ const message =
         required
         minlength="2"
         maxlength="100"
-        placeholder="Your Name"
+        placeholder="Your name"
         data-message="Name must be at least 2 characters."
         aria-describedby="contact-name-error"
         class:list={[field, 'h-12 py-2']}
@@ -47,7 +47,7 @@ const message =
         autocomplete="email"
         required
         maxlength="200"
-        placeholder="Your Email"
+        placeholder="Your email"
         data-message="Please enter a valid email address."
         aria-describedby="contact-email-error"
         class:list={[field, 'h-12 py-2']}
@@ -83,7 +83,7 @@ const message =
       required
       minlength="10"
       maxlength="5000"
-      placeholder="Your Message"
+      placeholder="Your message"
       data-message="Message must be at least 10 characters."
       aria-describedby="contact-message-error"
       class:list={[field, 'h-full min-h-[200px] resize-none py-3']}
@@ -123,7 +123,7 @@ const message =
         target="_blank"
         class="text-foreground underline-offset-4 hover:underline"
       >
-        Privacy Policy
+        Privacy policy
       </a>
     </label>
   </div>
@@ -133,7 +133,7 @@ const message =
     class="text-md text-foreground/90 hover:text-foreground focus-visible:ring-ring inline-flex w-full flex-none cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/20 bg-linear-to-br from-blue-500/10 to-cyan-500/10 px-6 py-3 font-normal whitespace-nowrap shadow-xs transition-colors duration-200 hover:border-cyan-600 hover:bg-white/20 focus-visible:ring-1 focus-visible:outline-hidden disabled:pointer-events-none disabled:opacity-50"
   >
     <Mail className="pointer-events-none size-5 shrink-0" aria-hidden="true" />
-    <span data-label>Send Message</span>
+    <span data-label>Send message</span>
   </button>
 </form>
 
@@ -257,7 +257,7 @@ const message =
         );
       } finally {
         button.disabled = false;
-        label.textContent = 'Send Message';
+        label.textContent = 'Send message';
       }
     });
   });

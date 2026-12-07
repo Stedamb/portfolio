@@ -50,7 +50,8 @@ backdrop-blur-xs` plus `data-glass`. Keep that 6% white everywhere.
   `cubic-bezier(0.19, 1, 0.22, 1)`. Persisted elements drop their entrance class on
   `animationend`, so a page change doesn't replay it. Every animation has a
   `prefers-reduced-motion` fallback.
-- **Typography.** Geist (sans) and Roboto Serif (italic headings), self-hosted in
+- **Typography.** Geist (sans), Newsreader Italic (headings) and
+  Cormorant Garamond Light Italic (`font-display`, the hero name only), self-hosted in
   `public/fonts`. The fallback faces in `src/styles/typography.css` have measured
   `size-adjust` and ascent/descent overrides; keep them if the fonts change, or the
   swap shifts the layout.

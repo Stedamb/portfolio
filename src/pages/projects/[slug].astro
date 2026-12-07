@@ -64,7 +64,7 @@ const pageURL = new URL(`/projects/${project.slug}`, site.url).href;
         <p class="text-muted-foreground text-sm">
           {project.kind} · {project.year}
         </p>
-        <h1 class="mt-2 font-serif text-4xl font-normal italic md:text-5xl">{project.title}</h1>
+        <h1 class="mt-2 font-serif text-4xl font-normal md:text-5xl italic">{project.title}</h1>
         <p class="text-foreground/80 mt-4 text-lg">{project.description}</p>
 
         <ul class="mt-6 flex flex-wrap gap-2" aria-label="Tech stack">
@@ -116,14 +116,14 @@ const pageURL = new URL(`/projects/${project.slug}`, site.url).href;
       </figure>
 
       <section class="mt-16" aria-labelledby="challenge">
-        <h2 id="challenge" class="font-serif text-2xl font-normal italic md:text-3xl">
+        <h2 id="challenge" class="font-serif text-2xl font-normal md:text-3xl italic">
           The challenge
         </h2>
         <p class="text-foreground/80 mt-4 leading-relaxed">{project.challenge}</p>
       </section>
 
       <section class="mt-16" aria-labelledby="approach">
-        <h2 id="approach" class="font-serif text-2xl font-normal italic md:text-3xl">
+        <h2 id="approach" class="font-serif text-2xl font-normal md:text-3xl italic">
           How I built it
         </h2>
         <ol class="mt-6 grid gap-4">
@@ -142,7 +142,7 @@ const pageURL = new URL(`/projects/${project.slug}`, site.url).href;
       </section>
 
       <section class="mt-16" aria-labelledby="outcome">
-        <h2 id="outcome" class="font-serif text-2xl font-normal italic md:text-3xl">
+        <h2 id="outcome" class="font-serif text-2xl font-normal md:text-3xl italic">
           Where it stands
         </h2>
         <p class="text-foreground/80 mt-4 leading-relaxed">{project.outcome}</p>

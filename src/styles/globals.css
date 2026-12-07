@@ -10,7 +10,8 @@
 
 @theme {
   --font-sans: Geist, 'Geist Fallback', sans-serif;
-  --font-serif: 'Roboto Serif', 'Roboto Serif Fallback', serif;
+  --font-serif: 'Newsreader', 'Newsreader Fallback', serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
