@@ -80,7 +80,7 @@ them there:
 
 - The cookie banner is visible text on a first visit: it's shown by an inline script
   before first paint. Don't defer it.
-- Don't re-encode the hero video (`public/assets/waves.*`); the owner chose its
+- Don't re-encode the hero video (`public/assets/waves.mp4`, the only source); the owner chose its
   quality. Its sound is a separate opt-in file (`waves_sound.webm`).
 - CSS is inlined (`inlineStylesheets: 'always'`) on purpose.
 
