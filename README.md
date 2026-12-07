@@ -76,7 +76,7 @@ src/
 │   ├── blocks/   # Hero buttons, animated text, contact form, waves sound
 │   ├── layout/   # Navbar pill and footer
 │   ├── sections/ # Home sections: Hero, Tech, Projects, Contact
-│   ├── seo/      # Cookie consent and GTM
+│   ├── seo/      # Cookie consent (loads GTM after consent)
 │   └── ui/       # Button, card, listing link
 ├── data/         # Site config, projects, tech and routes
 ├── layouts/      # Layout: meta tags, JSON-LD, fonts, Lenis
