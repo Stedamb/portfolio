@@ -18,7 +18,7 @@ import { socialLinks } from '@/data/site';
     variant="outline"
     size="icon"
     class="h-10 w-10"
-    style="animation-delay: 0.3s"
+    style="animation-delay: 0.6s"
   >
     <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#github"></use>
@@ -33,7 +33,7 @@ import { socialLinks } from '@/data/site';
     variant="outline"
     size="icon"
     class="h-10 w-10"
-    style="animation-delay: 0.4s"
+    style="animation-delay: 0.68s"
   >
     <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#linkedin"></use>
@@ -46,7 +46,7 @@ import { socialLinks } from '@/data/site';
     variant="outline"
     size="icon"
     class="h-10 w-10"
-    style="animation-delay: 0.5s"
+    style="animation-delay: 0.74s"
   >
     <svg class="h-6 w-6 stroke-[1.5]" aria-hidden="true">
       <use href="/icons/icons.svg#mail"></use>
@@ -61,7 +61,7 @@ import { socialLinks } from '@/data/site';
     variant="outline"
     size="fluid"
     class="relative col-span-3 h-9"
-    style="animation-delay: 0.6s"
+    style="animation-delay: 0.78s"
   >
     <span>CV</span>
     {/* The icon's circle is concentric with the button's rounded end: a 30px
@@ -80,7 +80,7 @@ import { socialLinks } from '@/data/site';
 <style>
   @keyframes btnReveal {
     0% {
-      opacity: 0.1;
+      opacity: 0;
       transform: translateY(10px);
     }
     100% {
@@ -89,12 +89,20 @@ import { socialLinks } from '@/data/site';
     }
   }
 
+  /* The buttons follow the hero text, in reading order: they start once the
+     subtitle is under way (0.3s), with gaps that shrink (0.6, 0.68, 0.74,
+     0.78s) so the row arrives as one wave rather than a metronome. */
   a {
     opacity: 1;
     transform: translateY(0);
-    animation: btnReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
     transition:
       background-color 0.2s,
       border-color 0.2s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a {
+      animation: btnReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
   }
 </style>
