@@ -39,10 +39,12 @@ Each case study covers the problem, the decisions behind the build and where the
 - **SmartPlants**: DIY plant care with an ESP8266 that waters the plant and reports to a live dashboard. ESP8266 firmware, React, Supabase.
   - Case study: [stedamb.dev/projects/smartplants](https://www.stedamb.dev/projects/smartplants)
   - Live: [smart-plants.vercel.app](https://smart-plants.vercel.app) · Source: [github.com/Stedamb/smartplants](https://github.com/Stedamb/smartplants)
+- **Portfolio**: this site, with a liquid-glass UI, consent-first analytics and every page prerendered without a client framework. Astro, Tailwind CSS, Resend.
+  - Case study: [stedamb.dev/projects/portfolio](https://www.stedamb.dev/projects/portfolio)
+  - Live: [stedamb.dev](https://www.stedamb.dev) · Source: [github.com/Stedamb/portfolio](https://github.com/Stedamb/portfolio)
 
 ## Other work
 
-- **Portfolio**: this site. Astro, React, Tailwind CSS, Resend. Source: [github.com/Stedamb/portfolio](https://github.com/Stedamb/portfolio)
 - **Journal**: personal journal of short essays, written in Markdown. Astro, Tailwind CSS. [personal-journal-chi.vercel.app](https://personal-journal-chi.vercel.app)
 - **LuxCoin** (client): showcase of an ancient coin collection. Next.js, Sanity. [luxcoin.it](https://www.luxcoin.it)
 

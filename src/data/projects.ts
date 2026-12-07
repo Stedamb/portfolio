@@ -2,6 +2,7 @@ import animanoire from '@/assets/animanoire.webp';
 import bigbenchapp from '@/assets/bigbenchapp.webp';
 import brutfolio from '@/assets/brutfolio.webp';
 import daleninbarbershop from '@/assets/daleninbarbershop.webp';
+import portfolio from '@/assets/portfolio.webp';
 import smartplants from '@/assets/smartplants.webp';
 import videoJournal from '@/assets/video-journal.webp';
 import type { ImageMetadata } from 'astro';
@@ -255,6 +256,46 @@ export const projects: Project[] = [
     ],
     outcome:
       'Live, with a landing page in three languages, the dashboard and the simulated demo. It began in 2023 as a landing page for the hardware and gained the live dashboard, the Edge Function and the firmware in 2026. Not there yet: notifications and more than one owner.',
+  },
+  {
+    slug: 'portfolio',
+    title: 'Portfolio',
+    description:
+      'This site: liquid-glass UI over a hero video, case studies and a contact form, with every page prerendered and no client framework. Built with Astro.',
+    image: portfolio,
+    color: 'pink',
+    border: 'hover:border-pink-600',
+    github: 'https://github.com/Stedamb/portfolio',
+    demo: 'https://www.stedamb.dev',
+    year: '2025–2026',
+    kind: 'Personal project',
+    stack: ['Astro', 'TypeScript', 'Tailwind CSS', 'Resend', 'Lenis', 'Vercel'],
+    challenge:
+      'A portfolio is the one project every visitor sees first, so it has to show the craft it talks about: a site with some character (a video hero, glass surfaces that bend the page) that still loads at once on a phone, reads well to search engines and language models, and asks for consent before tracking anyone.',
+    approach: [
+      {
+        title: 'Liquid glass, where the browser allows it',
+        body: 'The navbar, the buttons, the cookie banner and its dialog share one glass surface. In Chromium a small script gives each of them an SVG displacement filter, sized to the element, that bends the page at the rim; other browsers keep a plain CSS blur. Persisted elements keep their filter in step across page changes.',
+      },
+      {
+        title: 'Prerendered, with no client framework',
+        body: 'Every page is static; the only function is the contact endpoint. Components are .astro, the Lucide icons render at build time, and interactivity is a few small scripts that run on each page load of Astro’s client router. CSS is inlined and the fonts have fallbacks with measured metrics, so the swap moves nothing.',
+      },
+      {
+        title: 'Consent that comes first',
+        body: 'The cookie banner is text on the first paint, shown by an inline script, with Reject and Accept given the same weight. Google Tag Manager loads only after Accept; withdrawing consent clears the analytics cookies and reloads the page, since a tag manager can’t be unloaded.',
+      },
+      {
+        title: 'Written for search engines and language models',
+        body: 'Each page builds its meta tags and one JSON-LD graph (WebSite, Person, ProfilePage, breadcrumbs) from its props. Every case study is generated from a data file and gets its own Open Graph image, and an llms.txt sums up the site for language models.',
+      },
+      {
+        title: 'A form that works without JavaScript',
+        body: 'The contact form is a plain HTML form that posts to a serverless function and sends mail through Resend. With JavaScript it validates inline and answers with a toast; the server checks the same limits, escapes the HTML and drops bots with a honeypot.',
+      },
+    ],
+    outcome:
+      'Live at stedamb.dev, scoring 100 in all four Lighthouse categories on mobile and desktop, with a 0.8s LCP on throttled mobile and no layout shift. Started in January 2025 and rebuilt through 2026 on Astro 7 and Tailwind 4, with the case studies, the glass UI and the consent flow.',
   },
 ];
 
