@@ -15,14 +15,16 @@ const chars = Array.from(text);
   /* Pure CSS, so the reveal starts with the first paint instead of waiting for
      scripts and the load event: the name is the page's LCP element. The
      router inserts new elements on each visit, so it replays every time. */
-  /* The clip reaches 40% past each letter's box: italic strokes (the tail
-     of the f, the swash of the A) overhang it and would stay cut. */
+  /* The edge sweeps across each letter's own box, as it always has (the clip
+     only reaches 40% above and below it). When it ends the clip goes away
+     (fill: backwards, not both), so italic strokes that overhang the box (the
+     tail of the f, the swash of the A) show instead of staying cut. */
   @keyframes clipReveal {
     from {
-      clip-path: polygon(-40% -40%, -40% -40%, -40% 140%, -40% 140%);
+      clip-path: polygon(0 -40%, 0 -40%, 0 140%, 0 140%);
     }
     to {
-      clip-path: polygon(-40% -40%, 140% -40%, 140% 140%, -40% 140%);
+      clip-path: polygon(0 -40%, 100% -40%, 100% 140%, 0 140%);
     }
   }
 
@@ -32,7 +34,7 @@ const chars = Array.from(text);
 
   @media (prefers-reduced-motion: no-preference) {
     span {
-      animation: clipReveal 1s cubic-bezier(0.77, 0, 0.175, 1) var(--delay) both;
+      animation: clipReveal 1s cubic-bezier(0.77, 0, 0.175, 1) var(--delay) backwards;
     }
   }
 </style>
