@@ -3,6 +3,11 @@ import { ArrowDown } from 'lucide-react';
 import AnimatedButtons from '@/components/blocks/AnimatedButtons.astro';
 import AnimatedText from '@/components/blocks/AnimatedText.astro';
 import WavesSound from '@/components/blocks/WavesSound.astro';
+
+// Where Cormorant Garamond Light Italic's ink spills out of the letter's box
+// (left, right; % of the advance plus the 0.06em spacing), from the font's
+// glyph bounds, rounded up: the name's reveal sweeps the whole letter.
+const nameOverhang: Record<string, [number, number]> = { f: [35, 43], "'": [0, 32], A: [10, 0] };
 ---
 
 <div class="lazyload shaded relative h-svh">
@@ -30,18 +35,21 @@ import WavesSound from '@/components/blocks/WavesSound.astro';
       <h1 aria-label="Stefano D'Ambrosio, Front-end developer">
         <AnimatedText
           text="Stefano"
+          overhang={nameOverhang}
           className="font-display text-4xl font-light tracking-[0.06em] text-white italic xl:text-5xl"
         />
         <AnimatedText
           text="D'Ambrosio"
-          delay={0.4}
+          overhang={nameOverhang}
+          delay={0.15}
           className="font-display text-4xl font-light tracking-[0.06em] text-white italic xl:text-5xl"
         />
       </h1>
       <h2 aria-label="Front-end developer">
         <AnimatedText
           text="Front-end developer"
-          delay={0}
+          delay={0.3}
+          step={0.03}
           className="mt-2 text-lg font-light tracking-wide text-gray-200 md:text-lg"
         />
       </h2>

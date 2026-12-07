@@ -1,12 +1,43 @@
 ---
-const { text, delay = 0, className = '' } = Astro.props;
+// step: the average gap between letters, in seconds. overhang: for letters
+// whose ink spills out of their box, how far it reaches left and right, in %
+// of the box (measured per font).
+const {
+  text,
+  delay = 0,
+  step = 0.08,
+  overhang = {},
+  className = '',
+} = Astro.props as {
+  text: string;
+  delay?: number;
+  step?: number;
+  overhang?: Record<string, [number, number]>;
+  className?: string;
+};
 const chars = Array.from(text);
+
+// The letters start over (length - 1) × step seconds, eased: slow at first,
+// then faster, like a hand picking up speed. The text's progress over that
+// span is 0.3t + 0.7t²; each letter starts when the text has reached its
+// share of it.
+const span = (chars.length - 1) * step;
+const start = (i: number) => {
+  const x = chars.length > 1 ? i / (chars.length - 1) : 0;
+  return (-0.3 + Math.sqrt(0.09 + 2.8 * x)) / 1.4;
+};
 ---
 
 <div>
   <div class={className}>
     {chars.map((char, i) => (
-      <span style={`--delay: ${delay + i * 0.08}s`}>{char === ' ' ? ' ' : char}</span>
+      <span
+        style={`--delay: ${(delay + span * start(i)).toFixed(3)}s${
+          overhang[char] ? `; --l: -${overhang[char][0]}%; --r: ${100 + overhang[char][1]}%` : ''
+        }`}
+      >
+        {char === ' ' ? ' ' : char}
+      </span>
     ))}
   </div>
 </div>
@@ -15,20 +46,22 @@ const chars = Array.from(text);
   /* Pure CSS, so the reveal starts with the first paint instead of waiting for
      scripts and the load event: the name is the page's LCP element. The
      router inserts new elements on each visit, so it replays every time. */
-  /* The edge sweeps across each letter's own box, as it always has (the clip
-     only reaches 40% above and below it). When it ends the clip goes away
-     (fill: backwards, not both), so italic strokes that overhang the box (the
-     tail of the f, the swash of the A) show instead of staying cut. */
+  /* The edge sweeps across each letter's ink: its box (--l 0, --r 100%), or
+     wider for an italic letter that spills out of it (the f's tail and hook),
+     so no part of it waits behind the clip. The clip reaches 40% above and
+     below, and goes away when the sweep ends (fill: backwards). */
   @keyframes clipReveal {
     from {
-      clip-path: polygon(0 -40%, 0 -40%, 0 140%, 0 140%);
+      clip-path: polygon(var(--l) -40%, var(--l) -40%, var(--l) 140%, var(--l) 140%);
     }
     to {
-      clip-path: polygon(0 -40%, 100% -40%, 100% 140%, 0 140%);
+      clip-path: polygon(var(--l) -40%, var(--r) -40%, var(--r) 140%, var(--l) 140%);
     }
   }
 
   span {
+    --l: 0%;
+    --r: 100%;
     display: inline-block;
   }
 
