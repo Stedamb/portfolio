@@ -10,8 +10,8 @@
 
 @theme {
   --font-sans: Geist, 'Geist Fallback', sans-serif;
-  --font-serif: 'Newsreader', 'Newsreader Fallback', serif;
-  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', serif;
+  --font-serif: 'Momo Signature', 'Momo Signature Fallback', serif;
+  --font-display: 'Momo Signature', 'Momo Signature Fallback', serif;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);

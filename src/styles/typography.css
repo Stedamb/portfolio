@@ -14,26 +14,19 @@
   font-display: swap;
 }
 
-/* Hero name only: Light Italic, Latin subset. Cormorant's x-height is small
-   (0.39 em), so size-adjust enlarges it to the size the hero was laid out at. */
+/* Headings: Momo Signature (Google Fonts, OFL), Latin subset. It
+   has one upright style, which already reads as a script; it is declared as
+   italic so the headings' italic class uses it as is, with no faux slant.
+   It is wide (about 1.45 times a serif's advance), so size-adjust shrinks it
+   to sit with the headings' sizes. It has a single weight: thinning it with
+   a background-colored text-stroke cuts gaps into the joins between letters. */
 @font-face {
-  font-family: 'Cormorant Garamond';
-  src: url('/fonts/CormorantGaramond-LightItalic.woff2') format('woff2');
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-  size-adjust: 112%;
-}
-
-/* Headings: Newsreader Italic, an instance at the display optical size
-   (opsz 48) and weight 400 of the Google Fonts variable font, subset to Latin:
-   23 KB against 144 KB for the full variable file. */
-@font-face {
-  font-family: 'Newsreader';
-  src: url('/fonts/Newsreader-Italic.woff2') format('woff2');
+  font-family: 'Momo Signature';
+  src: url('/fonts/MomoSignature-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
+  size-adjust: 85%;
 }
 
 /* Local fallbacks sized to the web fonts' metrics (measured with canvas
@@ -59,28 +52,17 @@
   line-gap-override: 0%;
 }
 
-/* Measured from the font files' advance widths over the site's headings
-   (Cormorant's including the 112% above); ascent and descent are the web
-   font's typo metrics divided by the fallback's size-adjust. */
+/* Measured from the font file's advance widths over the site's headings
+   (including the 85% above); ascent and descent are the web font's typo
+   metrics divided by the fallback's size-adjust. */
 @font-face {
-  font-family: 'Cormorant Garamond Fallback';
-  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
-  font-weight: 300;
-  font-style: italic;
-  size-adjust: 96.34%;
-  ascent-override: 107.41%;
-  descent-override: 33.36%;
-  line-gap-override: 0%;
-}
-
-@font-face {
-  font-family: 'Newsreader Fallback';
+  font-family: 'Momo Signature Fallback';
   src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT');
   font-weight: 400;
   font-style: italic;
-  size-adjust: 96.72%;
-  ascent-override: 75.99%;
-  descent-override: 27.4%;
+  size-adjust: 122.66%;
+  ascent-override: 79.35%;
+  descent-override: 19.75%;
   line-gap-override: 0%;
 }
 

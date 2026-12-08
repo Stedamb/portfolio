@@ -50,9 +50,9 @@ backdrop-blur-xs` plus `data-glass`. Keep that 6% white everywhere.
   `cubic-bezier(0.19, 1, 0.22, 1)`. Persisted elements drop their entrance class on
   `animationend`, so a page change doesn't replay it. Every animation has a
   `prefers-reduced-motion` fallback.
-- **Typography.** Geist (sans), Newsreader Italic (headings) and
-  Cormorant Garamond Light Italic (`font-display`, the hero name only), self-hosted in
-  `public/fonts`. The fallback faces in `src/styles/typography.css` have measured
+- **Typography.** Geist (sans) and Momo Signature (headings and the footer name),
+  self-hosted in `public/fonts`. The hero name is an SVG of Momo's outlines
+  (`SignatureName.astro`), so it loads no font. The fallback faces in `src/styles/typography.css` have measured
   `size-adjust` and ascent/descent overrides; keep them if the fonts change, or the
   swap shifts the layout.
 - **Home sections** end with a centered `ListingLink` ("All technologies", "All
